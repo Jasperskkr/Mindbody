@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..')
 // 只在内存里模拟 uni；不会连接任何浏览器或用户数据。
 function memoryStorage() {
   const data = new Map()
-  const reads = [], deletes = []
+  const reads = [], deletes = [], clips = []
   const state = { readFailure: false, getFailure: false, writeFailure: false, deleteFailure: '', silentDelete: false, throwDelete: false }
   const uni = {
     getStorageInfo({ success, fail }) { state.readFailure ? fail({}) : success({ keys: [...data.keys()] }) },
@@ -20,6 +20,7 @@ function memoryStorage() {
       if (state.writeFailure) return fail({})
       data.set(key, value); success({})
     },
+    setClipboardData({ data: value, success, fail }) { clips.push(value); success?.({}) },
     removeStorage({ key, success, fail }) {
       if (state.throwDelete) throw new Error('synthetic remove exception')
       if (state.deleteFailure === key) return fail({})
@@ -30,7 +31,7 @@ function memoryStorage() {
     clearStorage() { throw new Error('clearStorage must never be called') },
     navigateTo() {}, reLaunch() {}, showToast() {},
   }
-  return { data, state, reads, deletes, uni }
+  return { data, state, reads, deletes, clips, uni }
 }
 
 function createRuntime(uni, overrides = {}, globals = {}) {

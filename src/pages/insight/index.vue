@@ -4,7 +4,7 @@ import { onShow, onHide } from '@dcloudio/uni-app'
 import type { DailyContext, DailyInsight, InsightConversation, InsightRequest, InsightServiceMode, ServiceInfo } from '../../types/insight'
 import { listDailyRecords } from '../../storage/daily-records'
 import { buildDailyContext, contextFacts } from '../../utils/daily-context'
-import { knowledgeCards, knowledgeHash, knowledgeSources, localInsight, microActions } from '../../utils/insight'
+import { citationFor, knowledgeCards, knowledgeHash, knowledgeSources, localInsight, microActions } from '../../utils/insight'
 import { consentPreview, INSIGHT_API_ORIGIN, loadServiceInfo, requestInsight } from '../../services/insight-api'
 import { helpNote, helpResources, safetyGuidance } from '../../data/help-resources'
 
@@ -23,10 +23,17 @@ const consentRequest = ref<InsightRequest | null>(null)
 const preview = ref('')
 const cancelButton = ref<unknown>(null)
 const approveButton = ref<unknown>(null)
+const focusedSourceId = ref('')
+const copyFeedback = ref('')
 const sources = computed(() => knowledgeCards.filter((card) => insight.value?.perspectives.some((view) => view.citationIds.includes(card.id))))
+const perspectives = computed(() => (insight.value?.perspectives ?? []).map((view) => {
+  const card = view.citationIds.length ? knowledgeCards.find((item) => item.id === view.citationIds[0]) : null
+  return { ...view, citation: card ? citationFor(card) : null }
+}))
 const facts = computed(() => context.value ? contextFacts(context.value) : [])
 const modeLabel = { psychology: '心理', tcm: '中医', combined: '综合' }
 const evidenceLabel = { public_health_guidance: '公共健康教育材料', terminology_standard: '术语标准', traditional_text: '古代传统理论文本', modern_research: '现代研究证据（需结合研究局限）' }
+const documentTypeLabel = { public_health_guidance: '公共健康教育材料', terminology_standard: '术语标准', traditional_text: '古代传统理论文本', research_paper: '研究论文' }
 const statusLabel = { local_preview: '本地教育预览', mock: 'Mock 服务回应', llm: 'AI 辅助选择', fallback: '安全降级模板', blocked: '专业支持引导', empty: '暂无今日记录' }
 let revision = 0
 
@@ -41,6 +48,8 @@ async function refresh() {
   selectedAction.value = ''
   question.value = ''
   feedback.value = ''
+  focusedSourceId.value = ''
+  copyFeedback.value = ''
   try {
     const next = buildDailyContext(await listDailyRecords())
     if (current !== revision) return
@@ -109,6 +118,12 @@ function selectMode(mode: InsightConversation['mode']) {
 }
 function selectService(mode: InsightServiceMode) { if (!sending.value && !consentRequest.value) serviceMode.value = mode }
 function selectAction(id: string) { selectedAction.value = selectedAction.value === id ? '' : id }
+function toggleSource(id: string) { focusedSourceId.value = focusedSourceId.value === id ? '' : id }
+function copySource(url: string) {
+  copyFeedback.value = ''
+  if (!url) { copyFeedback.value = '此来源没有可复制的链接。'; return }
+  uni.setClipboardData({ data: url, success: () => { copyFeedback.value = '已复制链接，可粘贴到浏览器核对来源。' }, fail: () => { copyFeedback.value = '复制失败，可长按选中链接手动复制。' } })
+}
 function goHome() { uni.reLaunch({ url: '/pages/index/index' }) }
 function openRecord() { uni.navigateTo({ url: '/pages/record/index' }) }
 </script>
@@ -127,9 +142,24 @@ function openRecord() { uni.navigateTo({ url: '/pages/record/index' }) }
       <text class="badge" role="status">{{ insight ? statusLabel[insight.status] : '' }}</text>
       <text class="notice">{{ insight?.notice }}</text>
       <view class="perspectives">
-        <view v-for="view in insight?.perspectives" :key="view.domain" class="panel" :class="view.domain">
+        <view v-for="view in perspectives" :key="view.domain" class="panel" :class="view.domain">
           <text class="title" role="heading" aria-level="2">{{ view.title }}</text><text class="content">{{ view.text }}</text>
-          <text class="uncertainty">局限：{{ view.uncertainty }}</text><text class="citation">引用：{{ view.citationIds.join('、') || '无匹配来源' }}</text>
+          <text v-if="view.citation" class="evidence-badge" role="status">{{ evidenceLabel[view.citation.evidenceType] }}</text>
+          <text class="uncertainty">局限：{{ view.uncertainty }}</text>
+          <view class="citation-row">
+            <button v-if="view.citation" class="citation-chip" :class="{ active: focusedSourceId === view.citation.cardId }" :aria-expanded="focusedSourceId === view.citation.cardId ? 'true' : 'false'" @click="toggleSource(view.citation.cardId)" role="button" tabindex="0" @keyup.enter.stop.prevent="toggleSource(view.citation.cardId)">引用：{{ view.citation.sourceTitle }}</button>
+            <text v-else class="citation">引用：无匹配来源</text>
+          </view>
+          <view v-if="view.citation && focusedSourceId === view.citation.cardId" class="citation-detail" role="region" :aria-label="'引用详情：' + view.citation.sourceTitle">
+            <text class="detail-line">来源：{{ view.citation.sourceTitle }}（{{ view.citation.publisher }}）</text>
+            <text class="detail-line">材料类型：{{ documentTypeLabel[view.citation.documentType] }} · {{ evidenceLabel[view.citation.evidenceType] }}</text>
+            <text class="detail-line">段落定位：{{ view.citation.locator }}</text>
+            <text class="detail-line">核对：{{ view.citation.reviewScope }}（{{ view.citation.checkedAt ?? '未记录日期' }}）</text>
+            <text class="detail-line">专业审核：{{ view.citation.professionalReviewNote }}</text>
+            <text class="detail-line">授权：{{ view.citation.authorizationNote }}</text>
+            <view class="detail-url"><text class="source-url" selectable>{{ view.citation.url }}</text><button class="copy" @click="copySource(view.citation.url)" role="button" tabindex="0" @keyup.enter.stop.prevent="copySource(view.citation.url)">复制链接</button></view>
+            <text v-if="copyFeedback" class="muted" role="status">{{ copyFeedback }}</text>
+          </view>
         </view>
       </view>
       <view v-if="sources.length" class="panel sources"><text class="title" role="heading" aria-level="2">知识来源</text>
@@ -192,6 +222,9 @@ function openRecord() { uni.navigateTo({ url: '/pages/record/index' }) }
 .perspectives { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
 .psychology { background:#f0f4e9; }.tcm { background:#f7f2e7; }
 .content { font-size:14px; line-height:1.9; }.uncertainty { margin:16px 0 8px; font-size:12px; color:#7f7964; }.citation { font-size:11px; color:#5b7350; }
+.evidence-badge { display:inline-block; margin-top:14px; padding:3px 8px; background:#eef2e7; border-radius:6px; font-size:11px; color:#6b7c5a; }
+.citation-row { margin-top:10px; }.citation-chip { text-align:left; padding:7px 10px; background:#f3f6ec; color:#54704a; border-radius:8px; font-size:12px; }.citation-chip.active { background:#dde9d0; box-shadow:inset 0 0 0 1px #9bb383; }
+.citation-detail { margin-top:10px; padding:12px; background:#fbfbf4; border:1px solid #e7e8d8; border-radius:10px; }.detail-line { display:block; font-size:12px; line-height:1.8; color:#5c6450; }.detail-url { display:flex; align-items:center; gap:8px; margin-top:8px; }.detail-url .source-url { flex:1; min-width:0; }.copy { flex-shrink:0; padding:6px 10px; font-size:11px; background:#e8efdf; color:#54704a; }
 .source+.source { border-top:1px solid #e7ebdf; padding-top:14px; margin-top:14px; }.source { font-size:12px; }.source-url { color:#526c47; overflow-wrap:anywhere; font-size:11px; }
 .choices { display:flex; flex-wrap:wrap; gap:10px; margin:15px 0; }.choices button { flex:1; min-width:70px; }.insight-page .chosen { background:#d9e5cc; box-shadow:inset 0 0 0 1px #8ea77c; }
 .insight-page .primary { background:#49664a; color:#fffef8; }.conversation>.primary { width:100%; margin-top:14px; }

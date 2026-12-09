@@ -6,7 +6,7 @@ const stamp = '2026-11-19T00:00:00.000Z'
 const record = (date, fields) => ({ date, ...fields, createdAt: stamp, updatedAt: stamp })
 const runtime = createRuntime({})
 const { buildDailyContext, contextFacts } = runtime.load('src/utils/daily-context.ts')
-const { retrieveCards, localInsight, validateInsight, knowledgeCards } = runtime.load('src/utils/insight.ts')
+const { retrieveCards, localInsight, validateInsight, knowledgeCards, citationFor, knowledgeSources } = runtime.load('src/utils/insight.ts')
 const { safetyGuidance, helpResources, helpNote } = runtime.load('src/data/help-resources.ts')
 
 test('help resources are complete, unique and point to verifiable entry points', () => {
@@ -19,6 +19,41 @@ test('help resources are complete, unique and point to verifiable entry points',
     assert.match(resource.contact, /\d/)
   }
   assert.ok(helpResources.some((resource) => resource.contact === '12356'))
+})
+
+test('citationFor resolves every active card to a matching source with url and locator', () => {
+  const active = knowledgeCards.filter((card) => card.lifecycle === 'active')
+  assert.ok(active.length >= 2)
+  for (const card of active) {
+    const citation = citationFor(card)
+    assert.ok(knowledgeSources.some((source) => source.id === card.sourceId && source.version === card.sourceVersion), `${card.id} 应解析到匹配来源`)
+    assert.match(citation.url, /^https?:\/\//)
+    assert.ok(citation.locator && citation.sourceTitle && citation.publisher)
+    assert.ok(citation.reviewScope && citation.professionalReviewNote)
+  }
+  const selfcare = knowledgeCards.find((card) => card.id === 'PSY-SELFCARE-01')
+  assert.equal(citationFor(selfcare).sourceTitle, 'Caring for Your Mental Health')
+  assert.equal(citationFor(selfcare).documentType, 'public_health_guidance')
+  assert.equal(citationFor(selfcare).evidenceType, 'public_health_guidance')
+})
+
+test('citation chip toggles a focused source and copies its link', async () => {
+  const memory = memoryStorage()
+  const run = createRuntime(memory.uni)
+  const storage = run.load('src/storage/daily-records.ts')
+  const { getLocalDateKey } = run.load('src/utils/date.ts')
+  await storage.saveDailyRecord({ date: getLocalDateKey(), mood: 4 })
+  const page = run.page('src/pages/insight/index.vue')
+  await page.show()
+  assert.equal(page.state.insight.value.status, 'local_preview')
+  assert.equal(page.state.focusedSourceId.value, '')
+  const firstId = page.state.perspectives.value[0].citation.cardId
+  page.state.toggleSource(firstId)
+  assert.equal(page.state.focusedSourceId.value, firstId)
+  page.state.copySource('https://example.test/source')
+  assert.deepEqual(memory.clips, ['https://example.test/source'])
+  page.state.toggleSource(firstId)
+  assert.equal(page.state.focusedSourceId.value, '')
 })
 
 test('daily context preserves missing versus zero and excludes notes/timestamps/outside records', () => {

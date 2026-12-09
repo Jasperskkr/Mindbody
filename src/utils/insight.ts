@@ -1,17 +1,51 @@
 import snapshot from '../../knowledge/generated.json'
-import type { ConversationMode, DailyContext, DailyInsight, InsightPerspective, KnowledgeCard, MicroAction } from '../types/insight'
+import type { ConversationMode, DailyContext, DailyInsight, InsightPerspective, KnowledgeCard, MicroAction, SourceDocument } from '../types/insight'
 import { contextFacts, metricIds } from './daily-context'
 import { rankKnowledge } from '../generated/knowledge-ranking'
 
 export const knowledgeCards = snapshot.cards as KnowledgeCard[]
 export const knowledgeHash = snapshot.knowledgeHash
 export const knowledgeTopK = snapshot.policy.topK
-export const knowledgeSources = snapshot.sources
+export const knowledgeSources = snapshot.sources as SourceDocument[]
 export const microActions: MicroAction[] = [
   { id: 'notice', title: '给此刻的感受起个名字', description: '用一个自己觉得贴切的词描述当下，可以随时停止，不必改变它。' },
   { id: 'pause', title: '留一分钟安静的空隙', description: '在安全、舒适的位置稍作停顿，留意周围。不舒服时就停止。' },
   { id: 'prepare', title: '为休息做一个小准备', description: '选择收起屏幕或整理休息环境中的一件小事，由自己决定何时做。' },
 ]
+
+/** 一张卡解析成「可点击、可核对」的引用视图：定位到具体来源与段落，证据类型与审核状态一目了然。 */
+export interface CitationView {
+  cardId: string
+  cardTitle: string
+  sourceTitle: string
+  publisher: string
+  documentType: SourceDocument['documentType']
+  url: string
+  locator: string
+  evidenceType: KnowledgeCard['evidenceType']
+  reviewScope: string
+  checkedAt: string | null
+  authorizationNote: string
+  professionalReviewNote: string
+}
+
+export function citationFor(card: KnowledgeCard, sources: SourceDocument[] = knowledgeSources): CitationView {
+  const source = sources.find((item) => item.id === card.sourceId && item.version === card.sourceVersion)
+  return {
+    cardId: card.id,
+    cardTitle: card.title,
+    sourceTitle: card.source.title,
+    publisher: card.source.publisher,
+    documentType: source?.documentType ?? 'public_health_guidance',
+    url: card.source.url,
+    locator: card.source.locator,
+    evidenceType: card.evidenceType,
+    reviewScope: card.review.scope,
+    checkedAt: card.review.checkedAt,
+    authorizationNote: source?.authorization.note ?? '',
+    professionalReviewNote: card.professionalReview.note,
+  }
+}
 
 export function retrieveCards(context: DailyContext, mode: ConversationMode, question = '', cards = knowledgeCards, topK = knowledgeTopK): KnowledgeCard[] {
   if (!context.today) return []
