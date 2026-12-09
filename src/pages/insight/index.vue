@@ -6,6 +6,7 @@ import { listDailyRecords } from '../../storage/daily-records'
 import { buildDailyContext, contextFacts } from '../../utils/daily-context'
 import { knowledgeCards, knowledgeHash, knowledgeSources, localInsight, microActions } from '../../utils/insight'
 import { consentPreview, INSIGHT_API_ORIGIN, loadServiceInfo, requestInsight } from '../../services/insight-api'
+import { helpNote, helpResources, safetyGuidance } from '../../data/help-resources'
 
 const context = ref<DailyContext | null>(null)
 const insight = ref<DailyInsight | null>(null)
@@ -149,6 +150,17 @@ function openRecord() { uni.navigateTo({ url: '/pages/record/index' }) }
         <button v-for="action in microActions" :key="action.id" :aria-pressed="selectedAction === action.id" :class="{ chosen: selectedAction === action.id }" @click="selectAction(action.id)" role="button" tabindex="0" @keyup.enter.stop.prevent="selectAction(action.id)"><text>{{ action.title }}</text><text class="muted">{{ action.description }}</text></button><text v-if="selectedAction" class="muted" role="status">已选一项；再次点击可取消，也可以什么都不选。</text>
       </view>
     </view>
+    <view class="panel help-resources">
+      <text class="title" role="heading" aria-level="2">需要帮助时</text>
+      <text class="muted">{{ safetyGuidance }}</text>
+      <view v-for="resource in helpResources" :key="resource.id" class="help-item">
+        <text class="help-name">{{ resource.name }}</text>
+        <text class="help-contact" selectable>{{ resource.contact }}</text>
+        <text class="muted">{{ resource.note }}</text>
+        <text v-if="resource.source" class="source-url" selectable>{{ resource.source }}</text>
+      </view>
+      <text class="muted">{{ helpNote }}</text>
+    </view>
     <view v-if="consentRequest" class="consent-mask" @keydown.esc.stop.prevent="cancelConsent">
       <view class="consent-panel" role="dialog" aria-modal="true" aria-label="授权本次摘要传输">
         <text class="title">授权本次摘要传输</text><text>目的地：{{ INSIGHT_API_ORIGIN }}（本机 FastAPI）</text><text v-if="consentRequest.serviceMode === 'llm'">再转发至：{{ serviceInfo?.providerHost }} · 模型 {{ serviceInfo?.model }}。网络服务商的数据保留政策由其决定。</text><text v-else>Mock 模式：仅本机处理，不转发外部模型。</text>
@@ -186,6 +198,7 @@ function openRecord() { uni.navigateTo({ url: '/pages/record/index' }) }
 textarea { display:block; box-sizing:border-box; width:100%; min-height:110px; padding:14px; background:#f4f6ef; border:1px solid #dce3d0; border-radius:12px; font-size:14px; line-height:1.7; }
 .message { padding:14px; border-radius:12px; background:#eef3e7; margin:12px 0; white-space:pre-wrap; }.message.user { background:#f5f0e6; }.feedback,.help,.error { padding:13px; background:#f8eee4; border-radius:11px; color:#886044; font-size:13px; }
 .actions button { display:block; text-align:left; width:100%; margin:12px 0; }.actions button text { display:block; }
+.help-resources { background:#faf6ee; border-color:#eadfc9; }.help-item { padding:10px 0; border-bottom:1px solid #efe6d3; }.help-item:last-of-type { border-bottom:0; }.help-name { display:block; font-size:13px; font-weight:600; color:#5a4a33; }.help-contact { display:block; font-size:17px; font-weight:650; color:#7a5b2f; margin:4px 0; letter-spacing:.5px; }
 .consent-mask { position:fixed; inset:0; z-index:100; background:#293c2b88; padding:20px; display:flex; align-items:center; justify-content:center; }
 .consent-panel { box-sizing:border-box; max-width:660px; width:100%; max-height:90vh; overflow-y:auto; background:#fffdf7; border-radius:20px; padding:24px; font-size:12px; overflow-wrap:anywhere; }.consent-panel>text { margin-bottom:12px; }.payload { white-space:pre-wrap; font-family:monospace; font-size:11px; padding:12px; background:#f0f3e8; max-height:210px; overflow-y:auto; }
 button[disabled] { opacity:.55; cursor:default; }

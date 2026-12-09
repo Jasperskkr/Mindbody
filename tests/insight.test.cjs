@@ -7,6 +7,19 @@ const record = (date, fields) => ({ date, ...fields, createdAt: stamp, updatedAt
 const runtime = createRuntime({})
 const { buildDailyContext, contextFacts } = runtime.load('src/utils/daily-context.ts')
 const { retrieveCards, localInsight, validateInsight, knowledgeCards } = runtime.load('src/utils/insight.ts')
+const { safetyGuidance, helpResources, helpNote } = runtime.load('src/data/help-resources.ts')
+
+test('help resources are complete, unique and point to verifiable entry points', () => {
+  assert.match(safetyGuidance, /120|110|急救|报警/)
+  assert.match(helpNote, /紧急救援|诊断|治疗/)
+  assert.ok(helpResources.length >= 2)
+  assert.equal(new Set(helpResources.map((resource) => resource.id)).size, helpResources.length)
+  for (const resource of helpResources) {
+    assert.ok(resource.name && resource.contact && resource.note)
+    assert.match(resource.contact, /\d/)
+  }
+  assert.ok(helpResources.some((resource) => resource.contact === '12356'))
+})
 
 test('daily context preserves missing versus zero and excludes notes/timestamps/outside records', () => {
   const input = [record('2026-11-19', { sleepHours: 0, bodyNote: 'synthetic private note must not leave browser' }), record('2026-11-01', { mood: 2 })]

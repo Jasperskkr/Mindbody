@@ -123,6 +123,7 @@ class InsightTests(unittest.TestCase):
                 result = generate(InsightRequest.model_validate(payload), self.on)
                 self.assertEqual(result.status, 'blocked')
                 self.assertIn('紧急', result.help)
+                self.assertIn('12356', result.help)
                 model.assert_not_called()
 
     def llm_payload(self):
