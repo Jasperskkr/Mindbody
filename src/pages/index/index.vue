@@ -59,6 +59,10 @@ function openHistory() {
 function openInsight() {
   uni.navigateTo({ url: '/pages/insight/index', fail: () => uni.showToast({ title: '暂时无法打开洞察页，请重试。', icon: 'none' }) })
 }
+
+function openScreening() {
+  uni.navigateTo({ url: '/pages/screening/index', fail: () => uni.showToast({ title: '暂时无法打开自评页，请重试。', icon: 'none' }) })
+}
 </script>
 
 <template>
@@ -207,6 +211,11 @@ function openInsight() {
             <text class="entry-title">历史趋势</text>
             <text class="entry-description">在记录里，看见自己的节奏</text>
           </view>
+          <text class="entry-arrow" aria-hidden="true">↗</text>
+        </button>
+        <button class="entry-card trend-entry" role="button" tabindex="0" @click="openScreening" @keyup.enter.stop.prevent="openScreening" @keydown.space.prevent @keyup.space.stop.prevent="openScreening">
+          <view class="entry-icon screening-icon" aria-hidden="true">✎</view>
+          <view class="entry-copy"><text class="entry-title">自评筛查</text><text class="entry-description">用标准问卷了解近期焦虑，非诊断</text></view>
           <text class="entry-arrow" aria-hidden="true">↗</text>
         </button>
         <button class="entry-card weekly-entry" role="button" disabled aria-disabled="true">
@@ -771,6 +780,15 @@ function openInsight() {
   font-size: 29px;
   color: #8b937f;
   background: #e6eadf;
+}
+
+.screening-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #7a8f6c;
+  background: #edf2e8;
 }
 
 .weekly-entry .entry-title {

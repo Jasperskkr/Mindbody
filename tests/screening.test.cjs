@@ -1,0 +1,80 @@
+const { test } = require('node:test')
+const assert = require('node:assert/strict')
+const { memoryStorage, createRuntime } = require('./helpers.cjs')
+
+const runtime = createRuntime({})
+const { gad7 } = runtime.load('src/data/screening.ts')
+const { scoreScale, bandFor, validateScreeningInput, validateScreeningResponse, scaleById } = runtime.load('src/utils/screening.ts')
+
+test('GAD-7 definition is complete and free to use', () => {
+  assert.equal(gad7.items.length, 7)
+  assert.equal(gad7.options.length, 4)
+  assert.deepEqual(gad7.options.map((option) => option.value), [0, 1, 2, 3])
+  assert.equal(gad7.bands.length, 4)
+  assert.match(gad7.reference.licenseNote, /免费|无需付费/)
+  assert.match(gad7.reference.source, /^https:\/\//)
+  assert.equal(scaleById('gad7'), gad7)
+  assert.equal(scaleById('unknown'), undefined)
+})
+
+test('scoreScale sums answers and bandFor maps ranges', () => {
+  assert.equal(scoreScale(gad7, [1, 2, 0, 3, 1, 1, 0]), 8)
+  assert.equal(bandFor(gad7, 0).label, '极轻微')
+  assert.equal(bandFor(gad7, 5).label, '轻度')
+  assert.equal(bandFor(gad7, 10).label, '中度')
+  assert.equal(bandFor(gad7, 15).label, '重度')
+  assert.equal(bandFor(gad7, 21).label, '重度')
+})
+
+test('validateScreeningInput rejects partial, out-of-range and unknown scale, then computes score', () => {
+  assert.equal(validateScreeningInput({ scaleId: 'nope', date: '2026-11-19', answers: [0, 0, 0, 0, 0, 0, 0] }).ok, false)
+  assert.equal(validateScreeningInput({ scaleId: 'gad7', date: '2026-11-19', answers: [0, 1] }).ok, false)
+  assert.equal(validateScreeningInput({ scaleId: 'gad7', date: '2026-11-19', answers: [0, 9, 0, 0, 0, 0, 0] }).ok, false)
+  const result = validateScreeningInput({ scaleId: 'gad7', date: '2026-11-19', answers: [3, 2, 1, 0, 3, 2, 1] })
+  assert.equal(result.ok, true)
+  assert.equal(result.value.score, 12)
+})
+
+test('validateScreeningResponse rejects tampered score and accepts a valid record', () => {
+  const good = validateScreeningInput({ scaleId: 'gad7', date: '2026-11-19', answers: [0, 0, 0, 0, 0, 0, 0] }).value
+  assert.equal(validateScreeningResponse(good), good)
+  assert.equal(validateScreeningResponse({ ...good, score: 99 }), null)
+  assert.equal(validateScreeningResponse({ ...good, answers: [0] }), null)
+  assert.equal(validateScreeningResponse(null), null)
+})
+
+test('screening storage saves, reloads, lists date desc and blocks corrupt data', async () => {
+  const memory = memoryStorage()
+  const run = createRuntime(memory.uni)
+  const storage = run.load('src/storage/screening.ts')
+  const { getLocalDateKey } = run.load('src/utils/date.ts')
+  const today = getLocalDateKey()
+  assert.equal(await storage.loadScreening('gad7', today), null)
+  const saved = await storage.saveScreening({ scaleId: 'gad7', date: today, answers: [1, 1, 1, 1, 1, 1, 1] })
+  assert.equal(saved.score, 7)
+  assert.equal((await storage.loadScreening('gad7', today)).score, 7)
+  const yesterday = getLocalDateKey(new Date(Date.now() - 86400000))
+  await storage.saveScreening({ scaleId: 'gad7', date: yesterday, answers: [3, 3, 3, 3, 3, 3, 3] })
+  assert.deepEqual((await storage.listScreening('gad7')).map((item) => item.date), [today, yesterday])
+  memory.data.set(`mindbody:screening:v1:gad7:${today}`, '{bad json')
+  await assert.rejects(storage.loadScreening('gad7', today), /格式异常/)
+})
+
+test('screening page requires all answers, computes score and saves locally', async () => {
+  const memory = memoryStorage()
+  const run = createRuntime(memory.uni)
+  const page = run.page('src/pages/screening/index.vue')
+  await page.show()
+  assert.equal(page.state.loading.value, false)
+  assert.equal(page.state.allAnswered.value, false)
+  await page.state.submit()
+  assert.match(page.state.feedback.value, /未作答/)
+  page.state.answers.value = [0, 0, 0, 0, 0, 0, 0]
+  await page.state.submit()
+  assert.equal(page.state.todayResult.value.score, 0)
+  assert.equal(page.state.showResult.value, true)
+  assert.equal(page.state.todayBand.value.label, '极轻微')
+  const list = await run.load('src/storage/screening.ts').listScreening('gad7')
+  assert.equal(list.length, 1)
+  assert.equal(list[0].score, 0)
+})
