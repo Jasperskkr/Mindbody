@@ -215,7 +215,7 @@ function openScreening() {
         </button>
         <button class="entry-card trend-entry" role="button" tabindex="0" @click="openScreening" @keyup.enter.stop.prevent="openScreening" @keydown.space.prevent @keyup.space.stop.prevent="openScreening">
           <view class="entry-icon screening-icon" aria-hidden="true">✎</view>
-          <view class="entry-copy"><text class="entry-title">自评筛查</text><text class="entry-description">用标准问卷了解近期焦虑，非诊断</text></view>
+          <view class="entry-copy"><text class="entry-title">测评中心</text><text class="entry-description">状态筛查 · 体质 · 性格，多角度认识自己</text></view>
           <text class="entry-arrow" aria-hidden="true">↗</text>
         </button>
         <button class="entry-card weekly-entry" role="button" disabled aria-disabled="true">

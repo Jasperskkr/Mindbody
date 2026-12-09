@@ -24,7 +24,11 @@
     },
     {
       "path": "pages/screening/index",
-      "style": { "navigationStyle": "custom", "navigationBarTitleText": "自评筛查 · MindBody" }
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "测评中心 · MindBody" }
+    },
+    {
+      "path": "pages/screening/take",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "测评 · MindBody" }
     }
   ],
   "globalStyle": {

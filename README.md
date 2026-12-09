@@ -20,6 +20,7 @@
 | 知识库维护 | 来源/卡片分离、独立专业审核/授权、草稿/版本/归档 CLI、每域 Top-K、快照哈希门禁；仍保留 4 张教育示例 |
 | 求助与危机转介 | 洞察页常驻求助资源（12356 等经核实热线）、急性危险固定引导与免责说明；危险问题仍阻断外部调用 |
 | 自评筛查（GAD-7） | 用户逐题作答、程序算分、分数区间与求助转介；明确标注自评≠诊断，结果仅本机保存、可看历史 |
+| 测评中心 | 状态筛查（GAD-7/PHQ-9/WHO-5）、中医九种体质、大五人格与 MBTI 风格；统一「作答+程序计分+转介」，全部标注自评≠诊断 |
 | AI 周报入口 | 已展示，保持禁用 |
 | PRD、开发路线、协作约定与验证记录 | 已完成 |
 
@@ -90,7 +91,7 @@ $env:Path = "$mindbodyRuntime\node\bin;$mindbodyRuntime\bin\fallback;$env:Path"
 - 电脑：直接打开上面的本地地址。
 - 手机尺寸：按 `F12` 打开浏览器开发者工具，切换设备工具栏（Chrome / Edge 常用 `Ctrl+Shift+M`），选择 390px 或 320px 宽度，刷新页面。
 - 当前默认地址仅能在本机打开，手机模拟是浏览器里的视口模拟，尚未进行真机测试。
-- 点击“每日记录”填写当天状态；“历史趋势”进入记录/趋势双视图；“身心洞察”查看双视角教育预览、准备摘要并逐次授权 Mock/真实 AI；“自评筛查”作答 GAD-7 并查看分数区间与转介（自评≠诊断）；AI 周报保持禁用。
+- 点击“每日记录”填写当天状态；“历史趋势”进入记录/趋势双视图；“身心洞察”查看双视角教育预览、准备摘要并逐次授权 Mock/真实 AI；“测评中心”选择状态筛查/中医体质/性格探索并作答（自评≠诊断）；AI 周报保持禁用。
 - 固定使用同一地址预览：`localhost` 与 `127.0.0.1`、不同端口或浏览器的本地数据互不共享。
 
 ## 检查与构建
@@ -131,7 +132,8 @@ src/
   pages/record/index.vue  当日记录表单、读取状态及保存反馈
   pages/history/index.vue  历史/趋势切换、完整列表读取、导出及删除确认
   pages/insight/index.vue  双视角、来源、逐次授权、对话与微行动
-  pages/screening/index.vue  自评筛查页（作答、程序计分、转介与历史）
+  pages/screening/index.vue  测评中心列表页（按分类展示 6 个测评）
+  pages/screening/take.vue   通用作答页（作答、程序计分、结果与转介、历史）
   components/ScaleField.vue  复用的 1–5 量表选择组件
   components/HistoryRecordCard.vue  只读卡片、详情与删除入口
   components/HealthTrendChart.vue   CSS 日历柱图、填写统计、逐日表
@@ -139,22 +141,25 @@ src/
   data/mock.ts            第一阶段虚构示例，当前页面不使用
   data/scales.ts          首页与表单共用的量表文字
   data/help-resources.ts  求助热线、急性危险固定引导与免责说明
-  data/screening.ts       GAD-7 自评量表定义（条目/选项/区间/来源授权）
+  data/screening.ts       状态筛查量表定义（GAD-7/PHQ-9/WHO-5）
+  data/constitution.ts    中医九种体质量表定义
+  data/personality.ts     大五人格与 MBTI 风格定义
+  data/assessments.ts     测评注册表与分类标签
   types/health.ts         概览、表单与每日记录的数据类型
   types/insight.ts        摘要、知识卡、洞察、对话和授权契约
-  types/screening.ts      自评筛查的类型
+  types/screening.ts      测评类型（单分/多维度/迫选）与结果
   utils/date.ts           设备本地日期格式化
   utils/record-validation.ts  表单解析和运行时数据校验
   utils/daily-overview.ts  把记录转换成概览文字，不写入存储
   utils/trend-analysis.ts  7/30 日窗口、缺失值与每项平均值的纯函数
   utils/daily-context.ts   仅含必要数值的 7 日洞察摘要与程序事实
   utils/insight.ts         知识检索、本地预览与返回内容校验
-  utils/screening.ts       自评计分与运行时校验
+  utils/screening.ts       测评计分（computeResult）与运行时校验
   services/insight-api.ts  本机 API、授权检查与错误反馈
   utils/record-export.ts   校验完整记录并生成带版本号的 JSON
   platform/export-json.ts  H5 下载适配层，其他端明确不支持
   storage/daily-records.ts  版本化按日读写、列表、删除及错误码
-  storage/screening.ts      自评筛查的版本化读写与列表
+  storage/screening.ts      测评结果的版本化读写与列表
 tests/
   insight.test.cjs        洞察摘要、隐私、检索、授权、页面和迟到响应测试
   daily-records.test.cjs  虚构数据的校验、存储与日期测试
@@ -166,7 +171,7 @@ tests/
   record-export.test.cjs       JSON 完整性和下载失败
   trend-analysis.test.cjs      日期窗口、缺失/0、统计与跨月年
   integration.test.cjs         真实页面 setup 的完整流程 A–F
-  screening.test.cjs           自评计分、校验、存储与页面测试
+  screening.test.cjs           测评计分、校验、存储与页面测试
   helpers.cjs                 隔离内存 uni 与模块/页面测试运行器
 knowledge/
   psychology.json、tcm.json  作者维护的卡片（含草稿/归档），关联来源 ID/版本
