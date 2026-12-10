@@ -29,6 +29,10 @@
     {
       "path": "pages/screening/take",
       "style": { "navigationStyle": "custom", "navigationBarTitleText": "测评 · MindBody" }
+    },
+    {
+      "path": "pages/digest/index",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "今日精选 · MindBody" }
     }
   ],
   "globalStyle": {

@@ -21,6 +21,7 @@
 | 求助与危机转介 | 洞察页常驻求助资源（12356 等经核实热线）、急性危险固定引导与免责说明；危险问题仍阻断外部调用 |
 | 自评筛查（GAD-7） | 用户逐题作答、程序算分、分数区间与求助转介；明确标注自评≠诊断，结果仅本机保存、可看历史 |
 | 测评中心 | 状态筛查（GAD-7/PHQ-9/WHO-5）、中医九种体质、大五人格与 MBTI 风格；统一「作答+程序计分+转介」，全部标注自评≠诊断 |
+| 每日精选 | 本地脚本从白名单 RSS 源抓取身心健康内容（仅标题+链接+导读，不复制正文），本机 API 提供 `/api/digest`，前端「今日精选」页打开即看 |
 | AI 周报入口 | 已展示，保持禁用 |
 | PRD、开发路线、协作约定与验证记录 | 已完成 |
 
@@ -118,6 +119,14 @@ pnpm knowledge:check
 
 从 [知识库概念](docs/KNOWLEDGE_BASE.md) 开始学习；完整 [新增文献/卡片、审核、修改和归档流程](docs/KNOWLEDGE_MAINTENANCE.md)；[检索与向量检索接续](docs/KNOWLEDGE_RETRIEVAL.md)。编辑作者文件后必须 build；前端刷新/重建、API 重启后再调用。版本不一致时不会自动把健康摘要发送给新版服务。
 
+### 每日精选（抓取与阅读）
+
+```powershell
+pnpm digest:fetch
+```
+
+从 `backend/digest_sources.json` 的白名单 RSS 源抓取身心健康内容（只存标题 + 链接 + 来源 + 一句原创导读，不复制正文），生成到 `local-data/digest/`（已被 Git 忽略）。随后打开「今日精选」页即可阅读；本机 FastAPI 需在运行（读取 `/api/digest`）。要新增来源，只需在 `digest_sources.json` 加一条（id/name/category/rssUrl/evidenceLabel/licenseNote）。定时抓取暂未接入，可在 Windows 任务计划程序中每日运行 `pnpm digest:fetch`。
+
 来源核对、专业审核、证据类型与复制授权分别记录。现有来源全文授权未知，当前只使用元数据与原创短转述；不自动抓取外部全文。Chunk 只定义结构，尚无 Embedding、向量索引或数据库。
 
 ## 主要文件
@@ -134,6 +143,7 @@ src/
   pages/insight/index.vue  双视角、来源、逐次授权、对话与微行动
   pages/screening/index.vue  测评中心列表页（按分类展示 6 个测评）
   pages/screening/take.vue   通用作答页（作答、程序计分、结果与转介、历史）
+  pages/digest/index.vue     今日精选页（读取本地抓取的每日精选）
   components/ScaleField.vue  复用的 1–5 量表选择组件
   components/HistoryRecordCard.vue  只读卡片、详情与删除入口
   components/HealthTrendChart.vue   CSS 日历柱图、填写统计、逐日表
@@ -148,6 +158,7 @@ src/
   types/health.ts         概览、表单与每日记录的数据类型
   types/insight.ts        摘要、知识卡、洞察、对话和授权契约
   types/screening.ts      测评类型（单分/多维度/迫选）与结果
+  types/digest.ts         每日精选（digest）的类型
   utils/date.ts           设备本地日期格式化
   utils/record-validation.ts  表单解析和运行时数据校验
   utils/daily-overview.ts  把记录转换成概览文字，不写入存储
@@ -156,6 +167,7 @@ src/
   utils/insight.ts         知识检索、本地预览与返回内容校验
   utils/screening.ts       测评计分（computeResult）与运行时校验
   services/insight-api.ts  本机 API、授权检查与错误反馈
+  services/digest-api.ts   读取每日精选（GET /api/digest）
   utils/record-export.ts   校验完整记录并生成带版本号的 JSON
   platform/export-json.ts  H5 下载适配层，其他端明确不支持
   storage/daily-records.ts  版本化按日读写、列表、删除及错误码
@@ -172,6 +184,7 @@ tests/
   trend-analysis.test.cjs      日期窗口、缺失/0、统计与跨月年
   integration.test.cjs         真实页面 setup 的完整流程 A–F
   screening.test.cjs           测评计分、校验、存储与页面测试
+  digest.test.cjs              每日精选页面与空态/错误态测试
   helpers.cjs                 隔离内存 uni 与模块/页面测试运行器
 knowledge/
   psychology.json、tcm.json  作者维护的卡片（含草稿/归档），关联来源 ID/版本
@@ -181,6 +194,7 @@ knowledge/
   generated.json           生成的正式知识快照，保留页面兼容字段
 scripts/
   knowledge.py、run-knowledge.cjs  知识维护 CLI 与 Python 启动器
+  fetch_digest.py、run-digest.cjs  每日精选抓取脚本与 Python 启动器
 src/generated/knowledge-ranking.ts  生成的前端检索实现，禁止手改
 backend/
   knowledge_models.py、knowledge.py  知识运行时模型、加载与完整性检查
@@ -188,7 +202,9 @@ backend/
   models.py               Pydantic 输入校验、统计复核与模型 JSON Schema
   engine.py               知识检索、风险分流、Mock/LLM 与安全降级
   app.py                  本机 FastAPI 端点、CORS 与不回显输入的错误
-  tests/                  API/适配器测试与 TS→Python→TS 契约集成
+  digest.py               每日精选解析、构建与读取
+  digest_sources.json     每日精选白名单来源（RSS，可扩展）
+  tests/                  API/适配器测试与 TS→Python→TS 契约集成（含 test_digest.py）
   requirements-lock.txt   含传递依赖的 Python 安装锁定清单
 docs/
   PRD.md                  需求与当前阶段验收标准

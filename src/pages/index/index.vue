@@ -61,7 +61,11 @@ function openInsight() {
 }
 
 function openScreening() {
-  uni.navigateTo({ url: '/pages/screening/index', fail: () => uni.showToast({ title: '暂时无法打开自评页，请重试。', icon: 'none' }) })
+  uni.navigateTo({ url: '/pages/screening/index', fail: () => uni.showToast({ title: '暂时无法打开测评中心，请重试。', icon: 'none' }) })
+}
+
+function openDigest() {
+  uni.navigateTo({ url: '/pages/digest/index', fail: () => uni.showToast({ title: '暂时无法打开今日精选，请重试。', icon: 'none' }) })
 }
 </script>
 
@@ -191,6 +195,11 @@ function openScreening() {
       <view class="entry-grid">
         <button class="entry-card trend-entry" role="button" tabindex="0" @click="openInsight" @keyup.enter.stop.prevent="openInsight" @keydown.space.prevent @keyup.space.stop.prevent="openInsight">
           <view class="entry-icon weekly-icon" aria-hidden="true">◎</view><view class="entry-copy"><text class="entry-title">身心洞察</text><text class="entry-description">心理学与中医理论，分别认识此刻</text></view><text class="entry-arrow" aria-hidden="true">↗</text>
+        </button>
+        <button class="entry-card trend-entry" role="button" tabindex="0" @click="openDigest" @keyup.enter.stop.prevent="openDigest" @keydown.space.prevent @keyup.space.stop.prevent="openDigest">
+          <view class="entry-icon digest-icon" aria-hidden="true">✦</view>
+          <view class="entry-copy"><text class="entry-title">今日精选</text><text class="entry-description">每天几条身心健康好内容，点开即读</text></view>
+          <text class="entry-arrow" aria-hidden="true">↗</text>
         </button>
         <button
           class="entry-card trend-entry"
@@ -789,6 +798,15 @@ function openScreening() {
   font-size: 20px;
   color: #7a8f6c;
   background: #edf2e8;
+}
+
+.digest-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #b08a4f;
+  background: #f7f1e3;
 }
 
 .weekly-entry .entry-title {

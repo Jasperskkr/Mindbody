@@ -1,0 +1,26 @@
+[
+  {
+    "id": "sciencedaily-mind",
+    "name": "ScienceDaily · Mind & Brain",
+    "category": "psychology",
+    "rssUrl": "https://www.sciencedaily.com/rss/mind_brain.xml",
+    "evidenceLabel": "心理健康研究新闻",
+    "licenseNote": "RSS 公开提供；仅收录标题与链接，不复制正文。"
+  },
+  {
+    "id": "sciencedaily-living",
+    "name": "ScienceDaily · Living Well",
+    "category": "wellness",
+    "rssUrl": "https://www.sciencedaily.com/rss/living_well.xml",
+    "evidenceLabel": "健康生活资讯",
+    "licenseNote": "RSS 公开提供；仅收录标题与链接，不复制正文。"
+  },
+  {
+    "id": "sciencedaily-altmed",
+    "name": "ScienceDaily · Alternative Medicine",
+    "category": "tcm",
+    "rssUrl": "https://www.sciencedaily.com/rss/health_medicine/alternative_medicine.xml",
+    "evidenceLabel": "替代医学/中医相关研究新闻",
+    "licenseNote": "RSS 公开提供；仅收录标题与链接，不复制正文。"
+  }
+]

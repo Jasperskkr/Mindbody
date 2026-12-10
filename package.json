@@ -16,6 +16,7 @@
     "knowledge": "node scripts/run-knowledge.cjs",
     "knowledge:build": "node scripts/run-knowledge.cjs build",
     "knowledge:check": "node scripts/run-knowledge.cjs check",
+    "digest:fetch": "node scripts/run-digest.cjs",
     "check": "pnpm knowledge:check && pnpm type-check && pnpm test && pnpm test:api && pnpm build:h5"
   },
   "dependencies": {

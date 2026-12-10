@@ -6,6 +6,7 @@ from starlette.middleware.cors import CORSMiddleware
 from .engine import Settings, generate
 from .models import DailyInsight, InsightRequest, ModelSelection
 from .knowledge import KNOWLEDGE_HASH, ensure_current
+from .digest import load_latest_digest
 
 app = FastAPI(title='MindBody 本机洞察 API', version='0.7.0')
 
@@ -49,6 +50,15 @@ def service_info():
 @app.get('/api/insight/schema')
 def model_schema():
     return ModelSelection.model_json_schema()
+
+
+@app.get('/api/digest')
+def digest():
+    data = load_latest_digest()
+    if data is None:
+        return {'schemaVersion': 1, 'date': None, 'generatedAt': None, 'entries': [],
+                'note': '尚未生成每日精选，请运行 pnpm digest:fetch 后再刷新。'}
+    return data
 
 
 @app.post('/api/insight', response_model=DailyInsight)
