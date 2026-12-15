@@ -33,6 +33,10 @@
     {
       "path": "pages/digest/index",
       "style": { "navigationStyle": "custom", "navigationBarTitleText": "今日精选 · MindBody" }
+    },
+    {
+      "path": "pages/weekly/index",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "本周回顾 · MindBody" }
     }
   ],
   "globalStyle": {

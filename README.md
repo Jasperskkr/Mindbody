@@ -20,8 +20,9 @@
 | 知识库维护 | 来源/卡片分离、独立专业审核/授权、草稿/版本/归档 CLI、每域 Top-K、快照哈希门禁；仍保留 4 张教育示例 |
 | 求助与危机转介 | 洞察页常驻求助资源（12356 等经核实热线）、急性危险固定引导与免责说明；危险问题仍阻断外部调用 |
 | 自评筛查（GAD-7） | 用户逐题作答、程序算分、分数区间与求助转介；明确标注自评≠诊断，结果仅本机保存、可看历史 |
-| 测评中心 | 状态筛查（GAD-7/PHQ-9/WHO-5）、中医九种体质、大五人格与 MBTI 风格；统一「作答+程序计分+转介」，全部标注自评≠诊断 |
+| 测评中心 | 状态筛查（GAD-7/PHQ-9/WHO-5）、中医九种体质、大五人格与 MBTI 风格；统一「作答+程序计分+转介」，全部标注自评≠诊断；单分量表可看历次分数趋势 |
 | 每日精选 | 本地脚本从白名单 RSS 源抓取身心健康内容（仅标题+链接+导读，不复制正文），本机 API 提供 `/api/digest`，前端「今日精选」页打开即看 |
+| 本周回顾 | 程序汇总最近 7 天的记录与测评（记录天数、缺填、均值、首末差、测评分数趋势），附已审核教育卡与求助提示；不上传、不调用 AI、不做诊断 |
 | AI 周报入口 | 已展示，保持禁用 |
 | PRD、开发路线、协作约定与验证记录 | 已完成 |
 
@@ -92,7 +93,7 @@ $env:Path = "$mindbodyRuntime\node\bin;$mindbodyRuntime\bin\fallback;$env:Path"
 - 电脑：直接打开上面的本地地址。
 - 手机尺寸：按 `F12` 打开浏览器开发者工具，切换设备工具栏（Chrome / Edge 常用 `Ctrl+Shift+M`），选择 390px 或 320px 宽度，刷新页面。
 - 当前默认地址仅能在本机打开，手机模拟是浏览器里的视口模拟，尚未进行真机测试。
-- 点击“每日记录”填写当天状态；“历史趋势”进入记录/趋势双视图；“身心洞察”查看双视角教育预览、准备摘要并逐次授权 Mock/真实 AI；“测评中心”选择状态筛查/中医体质/性格探索并作答（自评≠诊断）；AI 周报保持禁用。
+- 点击“每日记录”填写当天状态；“历史趋势”进入记录/趋势双视图；“身心洞察”查看双视角教育预览、准备摘要并逐次授权 Mock/真实 AI；“测评中心”选择状态筛查/中医体质/性格探索并作答（自评≠诊断，单分量表可看分数趋势）；“今日精选”阅读本地抓取的每日内容；“本周回顾”查看 7 天记录与测评汇总；AI 周报保持禁用。
 - 固定使用同一地址预览：`localhost` 与 `127.0.0.1`、不同端口或浏览器的本地数据互不共享。
 
 ## 检查与构建
@@ -144,9 +145,11 @@ src/
   pages/screening/index.vue  测评中心列表页（按分类展示 6 个测评）
   pages/screening/take.vue   通用作答页（作答、程序计分、结果与转介、历史）
   pages/digest/index.vue     今日精选页（读取本地抓取的每日精选）
+  pages/weekly/index.vue     本周回顾页（7 天记录、测评趋势与教育卡）
   components/ScaleField.vue  复用的 1–5 量表选择组件
   components/HistoryRecordCard.vue  只读卡片、详情与删除入口
   components/HealthTrendChart.vue   CSS 日历柱图、填写统计、逐日表
+  components/AssessmentTrendChart.vue  测评分数趋势柱图与历次分数表
   components/ConfirmAction.vue      默认取消的确认框
   data/mock.ts            第一阶段虚构示例，当前页面不使用
   data/scales.ts          首页与表单共用的量表文字
@@ -166,6 +169,8 @@ src/
   utils/daily-context.ts   仅含必要数值的 7 日洞察摘要与程序事实
   utils/insight.ts         知识检索、本地预览与返回内容校验
   utils/screening.ts       测评计分（computeResult）与运行时校验
+  utils/assessment-trend.ts  测评分数趋势的纯函数
+  utils/weekly-review.ts   最近 7 天回顾的纯函数（记录与测评）
   services/insight-api.ts  本机 API、授权检查与错误反馈
   services/digest-api.ts   读取每日精选（GET /api/digest）
   utils/record-export.ts   校验完整记录并生成带版本号的 JSON
@@ -185,6 +190,7 @@ tests/
   integration.test.cjs         真实页面 setup 的完整流程 A–F
   screening.test.cjs           测评计分、校验、存储与页面测试
   digest.test.cjs              每日精选页面与空态/错误态测试
+  weekly-review.test.cjs       每周回顾纯函数、趋势与页面测试
   helpers.cjs                 隔离内存 uni 与模块/页面测试运行器
 knowledge/
   psychology.json、tcm.json  作者维护的卡片（含草稿/归档），关联来源 ID/版本

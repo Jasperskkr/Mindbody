@@ -67,6 +67,10 @@ function openScreening() {
 function openDigest() {
   uni.navigateTo({ url: '/pages/digest/index', fail: () => uni.showToast({ title: '暂时无法打开今日精选，请重试。', icon: 'none' }) })
 }
+
+function openWeekly() {
+  uni.navigateTo({ url: '/pages/weekly/index', fail: () => uni.showToast({ title: '暂时无法打开本周回顾，请重试。', icon: 'none' }) })
+}
 </script>
 
 <template>
@@ -199,6 +203,11 @@ function openDigest() {
         <button class="entry-card trend-entry" role="button" tabindex="0" @click="openDigest" @keyup.enter.stop.prevent="openDigest" @keydown.space.prevent @keyup.space.stop.prevent="openDigest">
           <view class="entry-icon digest-icon" aria-hidden="true">✦</view>
           <view class="entry-copy"><text class="entry-title">今日精选</text><text class="entry-description">每天几条身心健康好内容，点开即读</text></view>
+          <text class="entry-arrow" aria-hidden="true">↗</text>
+        </button>
+        <button class="entry-card trend-entry" role="button" tabindex="0" @click="openWeekly" @keyup.enter.stop.prevent="openWeekly" @keydown.space.prevent @keyup.space.stop.prevent="openWeekly">
+          <view class="entry-icon weekly-review-icon" aria-hidden="true">◷</view>
+          <view class="entry-copy"><text class="entry-title">本周回顾</text><text class="entry-description">回看七天记录与自评的变化</text></view>
           <text class="entry-arrow" aria-hidden="true">↗</text>
         </button>
         <button
@@ -807,6 +816,15 @@ function openDigest() {
   font-size: 22px;
   color: #b08a4f;
   background: #f7f1e3;
+}
+
+.weekly-review-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #6f86a0;
+  background: #eaf0f5;
 }
 
 .weekly-entry .entry-title {

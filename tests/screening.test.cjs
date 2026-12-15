@@ -109,3 +109,22 @@ test('assessment center lists scales and counts history', async () => {
   assert.equal(page.state.historyCount.value.gad7, 0)
   assert.equal(page.state.historyCount.value.mbti, 0)
 })
+
+test('take page shows a score trend for single-score scales', async () => {
+  const memory = memoryStorage()
+  const run = createRuntime(memory.uni)
+  const storage = run.load('src/storage/screening.ts')
+  const { getLocalDateKey } = run.load('src/utils/date.ts')
+  const today = getLocalDateKey()
+  const yesterday = getLocalDateKey(new Date(Date.now() - 86400000))
+  await storage.saveAssessment({ scaleId: 'gad7', date: today, answers: [0, 0, 0, 0, 0, 0, 0] })
+  await storage.saveAssessment({ scaleId: 'gad7', date: yesterday, answers: [2, 2, 2, 2, 2, 2, 2] })
+  const page = run.page('src/pages/screening/take.vue')
+  await page.show()
+  page.state.scaleId.value = 'gad7'
+  await page.state.refresh()
+  assert.equal(page.state.scoreTrend.value.count, 2)
+  assert.deepEqual(page.state.scoreTrend.value.points.map((point) => point.score), [14, 0])
+  assert.equal(page.state.scoreTrend.value.change, -14)
+  assert.equal(page.state.scoreTrend.value.max, 21)
+})

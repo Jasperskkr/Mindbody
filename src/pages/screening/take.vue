@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
-import type { AssessmentResponse, AssessmentScale } from '../../types/screening'
-import { computeResult, scaleById } from '../../utils/screening'
+import type { AssessmentResponse } from '../../types/screening'
+import { assessmentMaxScore, assessmentSummary, computeResult, scaleById } from '../../utils/screening'
+import { buildAssessmentTrend } from '../../utils/assessment-trend'
 import { listAssessments, loadAssessment, saveAssessment } from '../../storage/screening'
 import { getLocalDateKey } from '../../utils/date'
 import { helpResources, safetyGuidance } from '../../data/help-resources'
 import { mbtiPoleLabels } from '../../data/personality'
+import AssessmentTrendChart from '../../components/AssessmentTrendChart.vue'
 
 const scaleId = ref('')
 const scale = computed(() => scaleById(scaleId.value))
@@ -23,6 +25,11 @@ const answeredCount = computed(() => answers.value.filter((value) => value !== n
 const allAnswered = computed(() => scale.value ? answeredCount.value === scale.value.items.length : false)
 const result = computed(() => (showResult.value && scale.value) ? computeResult(scale.value, answers.value as number[]) : null)
 const pastResults = computed(() => history.value.filter((item) => item.date !== todayResult.value?.date))
+const scoreTrend = computed(() => {
+  if (!scale.value) return null
+  // 只展示最近 12 次，避免图表过密；完整历史仍在下方列表。
+  return buildAssessmentTrend(scale.value, history.value.slice(0, 12))
+})
 const sortedDimensions = computed(() => {
   if (!result.value || result.value.kind !== 'dimensions') return []
   return [...result.value.dimensions].sort((a, b) => (b.normalized ?? b.raw) - (a.normalized ?? a.raw))
@@ -36,14 +43,6 @@ const tcmVerdict = computed(() => {
   const top = others.filter((item) => (item.normalized ?? 0) >= 30).sort((a, b) => (b.normalized ?? 0) - (a.normalized ?? 0))
   return { pingheScore, maxOther, top, balanced: pingheScore >= 60 && maxOther < 40 }
 })
-
-function summarize(active: AssessmentScale, values: number[]): string {
-  const summary = computeResult(active, values)
-  if (summary.kind === 'single') return `${summary.score} 分 · ${summary.band?.label ?? ''}`
-  if (summary.kind === 'type') return `${summary.type}`
-  const top = [...summary.dimensions].sort((a, b) => (b.normalized ?? b.raw) - (a.normalized ?? a.raw))[0]
-  return `${top.label} ${top.normalized !== null ? top.normalized + ' 分' : top.raw}`
-}
 
 let revision = 0
 
@@ -150,7 +149,7 @@ function goHome() { uni.reLaunch({ url: '/pages/index/index' }) }
           <text class="title" role="heading" aria-level="2">本次结果</text>
 
           <view v-if="result.kind === 'single'">
-            <text class="score">{{ result.score }}<text class="score-unit"> / {{ scale.options[scale.options.length - 1].value * scale.items.length }}</text></text>
+            <text class="score">{{ result.score }}<text class="score-unit"> / {{ assessmentMaxScore(scale) }}</text></text>
             <text v-if="result.band" class="band" role="status">分数区间：{{ result.band.label }}</text>
             <text v-if="result.band" class="guidance">{{ result.band.guidance }}</text>
           </view>
@@ -191,10 +190,15 @@ function goHome() { uni.reLaunch({ url: '/pages/index/index' }) }
 
         <view class="panel history">
           <text class="title" role="heading" aria-level="2">过去的结果</text>
-          <text v-if="!pastResults.length" class="muted">还没有过去的测评记录。结果只保存在本机，不会上传。</text>
+          <view v-if="scoreTrend && scoreTrend.count" class="trend-wrap">
+            <AssessmentTrendChart :trend="scoreTrend" />
+            <text v-if="history.length > scoreTrend.count" class="muted">趋势图显示最近 {{ scoreTrend.count }} 次；完整历史见下方列表。</text>
+          </view>
+          <text v-else-if="scale.resultKind !== 'single'" class="muted">多维或类型类测评不绘制单条分数趋势，以下保留历次结果。</text>
+          <text v-if="!pastResults.length" class="muted">{{ todayResult ? '还没有更早的测评记录。' : '还没有测评记录。结果只保存在本机，不会上传。' }}</text>
           <view v-for="item in pastResults" :key="item.date" class="history-item">
             <text>{{ item.date }}</text>
-            <text class="muted">{{ summarize(scale, item.answers) }}</text>
+            <text class="muted">{{ assessmentSummary(scale, item.answers) }}</text>
           </view>
         </view>
 

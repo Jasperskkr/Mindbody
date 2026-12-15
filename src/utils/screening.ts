@@ -6,10 +6,16 @@ export function scaleById(id: string): AssessmentScale | undefined {
   return assessmentScales.find((scale) => scale.id === id)
 }
 
+function optionRange(scale: AssessmentScale): { min: number; max: number } | null {
+  if (!scale.options.length) return null
+  const values = scale.options.map((option) => option.value)
+  return { min: Math.min(...values), max: Math.max(...values) }
+}
+
 function reverseLikert(scale: AssessmentScale, value: number): number {
-  const min = scale.options[0]?.value ?? 0
-  const max = scale.options[scale.options.length - 1]?.value ?? value
-  return max - value + min
+  const range = optionRange(scale)
+  if (!range) return value
+  return range.max - value + range.min
 }
 
 function findBand(scale: AssessmentScale, score: number): AssessmentBand | null {
@@ -65,6 +71,26 @@ export function computeResult(scale: AssessmentScale, answers: number[]): Assess
     return { dimensionId: dimension.id, label: dimension.label, raw, count, normalized, pole: null }
   })
   return { kind: 'dimensions', score: null, band: null, dimensions, type: null, crisis, higherIsBetter }
+}
+
+/** 单分量表的满分（选项最大值 × 题目数）；用于图表刻度和结果展示。 */
+export function assessmentMaxScore(scale: AssessmentScale): number {
+  const range = optionRange(scale)
+  if (!range) return 0
+  return range.max * scale.items.length
+}
+
+/** 把一条测评结果浓缩成一行文字，供历史列表与每周回顾复用。 */
+export function resultSummary(result: AssessmentResult): string {
+  if (result.kind === 'single') return `${result.score ?? '—'} 分${result.band ? ` · ${result.band.label}` : ''}`
+  if (result.kind === 'type') return result.type ?? ''
+  const top = [...result.dimensions].sort((a, b) => (b.normalized ?? b.raw) - (a.normalized ?? a.raw))[0]
+  if (!top) return '暂无结果'
+  return `${top.label} ${top.normalized !== null ? `${top.normalized} 分` : top.raw}`
+}
+
+export function assessmentSummary(scale: AssessmentScale, answers: number[]): string {
+  return resultSummary(computeResult(scale, answers))
 }
 
 export function validAnswer(scale: AssessmentScale, value: number, index: number): boolean {
