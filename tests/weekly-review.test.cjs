@@ -94,6 +94,9 @@ test('weekly page reads local records and assessments and exposes failure state'
   await page.show()
   assert.equal(page.state.loading.value, false)
   assert.equal(page.state.review.value.recordCount, 1)
+  assert.equal(page.state.weekDays.value.length, 7)
+  assert.deepEqual(page.state.weekDays.value.at(-1), { date: today, recorded: true })
+  assert.equal(page.state.weekDays.value.filter(day => !day.recorded).length, 6)
   assert.equal(page.state.review.value.assessmentCount, 1)
   assert.equal(page.state.review.value.trends[0].scaleId, 'gad7')
   assert.equal(page.state.review.value.metrics.find((metric) => metric.id === 'mood').last, 4)
@@ -101,5 +104,6 @@ test('weekly page reads local records and assessments and exposes failure state'
   await page.show()
   assert.ok(page.state.readError.value)
   assert.equal(page.state.review.value, null)
+  assert.deepEqual(page.state.weekDays.value, [])
   memory.state.readFailure = false
 })

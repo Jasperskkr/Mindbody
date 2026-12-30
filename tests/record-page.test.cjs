@@ -82,8 +82,11 @@ test('page distinguishes successful save, unsaved changes, and invalid empty sub
   await page.readRecord()
   await page.saveRecord()
   assert.match(page.feedback.value, /至少填写/)
+  assert.equal(page.filledCount.value, 0)
   assert.equal(writes, 0)
   page.form.sleepHours = '0'
+  page.form.bodyNote = '  '
+  assert.equal(page.filledCount.value, 1)
   await vue.nextTick()
   await page.saveRecord()
   assert.equal(page.savedRecord.value.sleepHours, 0)

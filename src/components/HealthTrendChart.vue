@@ -41,28 +41,28 @@ function toggleValues() { expanded.value = !expanded.value }
 </template>
 
 <style scoped>
-.trend-card { padding: 22px; border: 1px solid #e0e6d6; border-radius: 19px; background: #fffefa; min-width: 0; }
+.trend-card { padding: 22px; border: 1px solid #e0e6d6; border-radius: var(--radius); background: white; min-width: 0; }
 .trend-card button { margin: 8px 0 0; }
 .trend-card button::after { border: 0; }
 .heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .title { font-size: 18px; font-weight: 600; color: #3e593e; }
-.unit { color: #7b866f; font-size: 11px; }
-.direction, .legend, .insufficient { display: block; color: #79826f; font-size: 11px; margin-top: 8px; }
-.summary { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; color: #5f7256; font-size: 11px; margin-top: 18px; }
+.unit { color: var(--muted); font-size: 12px; }
+.direction, .legend, .insufficient { display: block; color: var(--muted); font-size: 12px; margin-top: 8px; }
+.summary { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; color: #5f7256; font-size: 12px; margin-top: 18px; }
 .chart { display: flex; gap: 10px; height: 155px; margin: 20px 0 28px; }
-.axis { display: flex; flex-direction: column; justify-content: space-between; color: #8a927e; font-size: 10px; width: 18px; flex-shrink: 0; }
+.axis { display: flex; flex-direction: column; justify-content: space-between; color: var(--muted); font-size: 12px; width: 18px; flex-shrink: 0; }
 .plot { display: flex; gap: 3px; flex: 1; min-width: 0; border-bottom: 1px solid #ccd5c0; background: repeating-linear-gradient(to top,transparent 0,transparent calc(50% - 1px),#e8eddf calc(50% - 1px),#e8eddf 50%); }
 .column { flex: 1; position: relative; min-width: 0; }
-.bar { position: absolute; bottom: 0; width: 100%; max-width: 20px; left: 50%; transform: translateX(-50%); background: #9db48a; border-radius: 4px 4px 0 0; min-height: 3px; }
+.bar { position: absolute; bottom: 0; width: 100%; max-width: 20px; left: 50%; transform: translateX(-50%); background: #629e88; border-radius: 4px 4px 0 0; min-height: 3px; }
 .bar.floor { width: 6px; height: 6px !important; border-radius: 50%; background: #55784a; }
 .missing-mark { position: absolute; width: 4px; height: 2px; bottom: 0; left: 50%; transform: translateX(-50%); background: #b9bfaf; }
-.date-label { position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10px; color: #8b937e; }
+.date-label { position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12px; color: var(--muted); }
 .date-label.first { left: 0; transform: none; }
 .date-label.last { left: auto; right: 0; transform: none; }
-.legend { font-size: 10px; }
+.legend { font-size: 12px; }
 .insufficient { padding: 10px; border-radius: 8px; background: #f1f4e9; }
 .values-button { background: transparent; padding: 11px 0; min-height: 44px; color: #566f49; font-size: 12px; cursor: pointer; margin-top: 8px; }
-.values { border-top: 1px solid #e5eadc; font-size: 11px; color: #6e7c61; }
+.values { border-top: 1px solid #e5eadc; font-size: 12px; color: var(--muted); }
 .value-row { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid #eff2e9; padding: 7px 0; overflow-wrap: anywhere; }
 @media (max-width: 360px) { .trend-card { padding: 17px; } .plot { gap: 2px; } }
 </style>

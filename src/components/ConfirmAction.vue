@@ -37,10 +37,10 @@ onMounted(() => { void nextTick(() => focusButton(cancelButton.value)) })
 
 <style scoped>
 .confirmation-mask { position: fixed; inset: 0; z-index: 100; background: #26382988; display: flex; align-items: center; justify-content: center; padding: 20px; }
-.confirmation { width: 100%; max-width: 420px; border-radius: 20px; padding: 24px; background: #fffdf7; box-shadow: 0 14px 50px #22332233; }
+.confirmation { width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; overscroll-behavior: contain; border-radius: 20px; padding: 24px; background: #fffdf7; box-shadow: 0 14px 50px #22332233; }
 .title, .message { display: block; }
 .title { font-size: 20px; font-weight: 600; color: #465a40; }
-.message { color: #727965; font-size: 13px; margin-top: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.message { color: var(--muted); font-size: 13px; margin-top: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .actions { display: flex; gap: 12px; margin-top: 24px; }
 .actions button { flex: 1; min-width: 0; padding: 12px 8px; min-height: 44px; border-radius: 10px; cursor: pointer; font-size: 13px; }
 .actions button { margin: 0; }

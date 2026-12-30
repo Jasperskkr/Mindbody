@@ -18,6 +18,10 @@ test('digest page shows entries grouped by category and copies links', async () 
   assert.equal(page.state.byCategory.value.wellness.length, 1)
   page.state.copyLink('https://e.com/1')
   assert.deepEqual(memory.clips, ['https://e.com/1'])
+  assert.equal(page.state.copiedUrl.value, entries[0].url)
+  assert.match(page.state.copyFeedback.value, /已复制/)
+  await page.show()
+  assert.equal(page.state.copiedUrl.value, '')
 })
 
 test('digest page shows empty and error states', async () => {

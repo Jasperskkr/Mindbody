@@ -8,7 +8,7 @@ from .models import DailyInsight, InsightRequest, ModelSelection
 from .knowledge import KNOWLEDGE_HASH, ensure_current
 from .digest import load_latest_digest
 
-app = FastAPI(title='MindBody 本机洞察 API', version='0.7.0')
+app = FastAPI(title='MindBody 本机洞察 API', version='0.8.0')
 
 
 @app.middleware('http')

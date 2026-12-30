@@ -41,7 +41,7 @@ const overview = computed(() => toDailyOverview(props.record))
 </template>
 
 <style scoped>
-.history-card { padding: 22px; border: 1px solid #e2e7d9; border-radius: 19px; background: #fffefa; min-width: 0; }
+.history-card { padding: 22px; border: 1px solid #e2e7d9; border-radius: var(--radius); background: white; min-width: 0; }
 .history-card button { margin: 0; }
 .history-card button::after { border: 0; }
 .card-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -49,13 +49,13 @@ const overview = computed(() => toDailyOverview(props.record))
 .detail-button { background: transparent; color: #526b48; font-size: 12px; padding: 8px 0; min-height: 44px; cursor: pointer; }
 .history-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 16px 0; }
 .label, .value, .note, .detail-line, .timestamp { display: block; overflow-wrap: anywhere; }
-.label { color: #78816f; font-size: 11px; }
+.label { color: var(--muted); font-size: 12px; }
 .value { color: #3a553f; font-size: 15px; margin-top: 3px; }
 .note { padding: 12px; background: #f4f6ee; border-radius: 10px; color: #65725c; white-space: pre-wrap; font-size: 12px; }
 .note.collapsed { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .details { border-top: 1px solid #e9ece2; margin-top: 16px; padding-top: 14px; }
 .detail-line { color: #68765d; font-size: 12px; margin: 4px 0; }
-.timestamp { font-size: 10px; color: #7d8575; margin-top: 8px; }
+.timestamp { font-size: 12px; color: var(--muted); margin-top: 8px; }
 .delete-button { margin: 16px 0 0; padding: 10px 16px; color: #95553f; background: #f8eee7; border-radius: 10px; font-size: 12px; min-height: 44px; cursor: pointer; }
 @media (max-width: 440px) { .history-card { padding: 17px; } .history-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 </style>

@@ -40,8 +40,8 @@
     }
   ],
   "globalStyle": {
-    "backgroundColor": "#f7f8f2",
+    "backgroundColor": "#f7f8f3",
     "navigationBarTextStyle": "black",
-    "navigationBarBackgroundColor": "#f7f8f2"
+    "navigationBarBackgroundColor": "#f7f8f3"
   }
 }

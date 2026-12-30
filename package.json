@@ -1,6 +1,6 @@
 {
   "name": "mindbody",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "description": "MindBody 个人身心健康记录应用",
   "packageManager": "pnpm@11.19.0",

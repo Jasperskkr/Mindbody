@@ -119,6 +119,6 @@ export function weeklyMetricFacts(review: WeeklyReview): string[] {
     const change = metric.count < 2
       ? '仅填写 1 天，暂不比较变化。'
       : `首末差 ${metric.change! > 0 ? '+' : ''}${metric.change!.toFixed(1)} ${metric.unit}。`
-    return `${metric.label}：本周填写 ${metric.count} / 7 天，${average}；${change}单周变化不是长期趋势，也不能说明原因。`
+    return `${metric.label}：本周填写 ${metric.count} / 7 天，${average}。${change}`
   })
 }

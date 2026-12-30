@@ -100,6 +100,30 @@ test('take page answers all items, computes result and saves locally', async () 
   assert.equal((await run.load('src/storage/screening.ts').listAssessments('gad7')).length, 1)
 })
 
+test('assessment progress counts zero, targets the first missing item and clears stale feedback', async () => {
+  const memory = memoryStorage()
+  const scrolls = []
+  memory.uni.pageScrollTo = options => scrolls.push(options)
+  const { state } = createRuntime(memory.uni).page('src/pages/screening/take.vue')
+  state.scaleId.value = 'gad7'
+  await state.refresh()
+  state.selectAnswer(0, 0)
+  state.selectAnswer(2, 1)
+  assert.equal(state.answeredCount.value, 2)
+  await state.submit()
+  assert.match(state.feedback.value, /5 题未作答/)
+  assert.equal(scrolls.at(-1).selector, '#question-1')
+  assert.equal(memory.data.size, 0)
+  state.selectAnswer(0, 0)
+  assert.equal(state.answeredCount.value, 1)
+  assert.equal(state.feedback.value, '')
+  state.findMissing()
+  assert.equal(scrolls.at(-1).selector, '#question-0')
+  state.resetForm()
+  assert.equal(state.answeredCount.value, 0)
+  assert.equal(scrolls.at(-1).scrollTop, 0)
+})
+
 test('assessment center lists scales and counts history', async () => {
   const memory = memoryStorage()
   const run = createRuntime(memory.uni)
