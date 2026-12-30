@@ -37,6 +37,10 @@
     {
       "path": "pages/weekly/index",
       "style": { "navigationStyle": "custom", "navigationBarTitleText": "本周回顾 · MindBody" }
+    },
+    {
+      "path": "pages/knowledge/index",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "双视角知识库 · MindBody" }
     }
   ],
   "globalStyle": {

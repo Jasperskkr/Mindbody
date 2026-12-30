@@ -16,6 +16,10 @@ export const microActions: MicroAction[] = [
 /** 一张卡解析成「可点击、可核对」的引用视图：定位到具体来源与段落，证据类型与审核状态一目了然。 */
 export interface CitationView {
   cardId: string
+  cardVersion: number
+  sourceId: string
+  sourceVersion: number
+  study?: SourceDocument['study']
   cardTitle: string
   sourceTitle: string
   publisher: string
@@ -33,6 +37,10 @@ export function citationFor(card: KnowledgeCard, sources: SourceDocument[] = kno
   const source = sources.find((item) => item.id === card.sourceId && item.version === card.sourceVersion)
   return {
     cardId: card.id,
+    cardVersion: card.version,
+    sourceId: card.sourceId,
+    sourceVersion: card.sourceVersion,
+    study: source?.study,
     cardTitle: card.title,
     sourceTitle: card.source.title,
     publisher: card.source.publisher,
@@ -58,15 +66,15 @@ export function localInsight(context: DailyContext): DailyInsight {
   const cards = retrieveCards(context, 'combined')
   const perspectives: InsightPerspective[] = (['psychology', 'tcm'] as const).map((domain) => {
     const selected = cards.find((card) => card.domain === domain)
-    return { domain, title: domain === 'psychology' ? '心理学视角' : '中医理论视角',
-      text: selected?.content ?? '暂无匹配的已审核知识，不强行解释。', citationIds: selected ? [selected.id] : [],
+    return { domain, title: domain === 'psychology' ? '心理学视角' : '中医相关视角',
+      text: selected?.content ?? '暂未匹配到已核对来源的知识卡。', citationIds: selected ? [selected.id] : [],
       uncertainty: selected?.uncertainty ?? '当前检索没有结果。' }
   })
   return { schemaVersion: 1, knowledgeHash, date: context.date, status: context.today ? 'local_preview' : 'empty', perspectives,
     reply: contextFacts(context).join('\n'), notice: '本地教育预览 · 未调用 AI、未发送数据。两种视角独立呈现，不能互相推导。', help: null }
 }
 
-/** 网络响应也不可信：仅允许已审核原文和本次候选引用，拒绝自由生成的健康结论。 */
+/** 网络响应也不可信：仅允许已核对来源的卡片正文和本次候选引用，拒绝自由生成的健康结论。 */
 export function validateInsight(input: unknown, context: DailyContext, mode: ConversationMode, candidates: KnowledgeCard[]): DailyInsight {
   const result = input as DailyInsight
   if (result?.knowledgeHash !== undefined && result.knowledgeHash !== knowledgeHash) throw new Error('知识库版本不一致，请重新加载页面并重启服务。')
@@ -82,7 +90,7 @@ export function validateInsight(input: unknown, context: DailyContext, mode: Con
     if (perspective.citationIds.length) {
       const card = candidates.find((item) => item.id === perspective.citationIds[0] && item.domain === perspective.domain)
       if (!card || perspective.text !== card.content || perspective.uncertainty !== card.uncertainty) throw new Error('引用或解释未通过校验，已拒绝显示。')
-    } else if (perspective.text !== '暂无匹配的已审核知识，不强行解释。') throw new Error('无出处的解释已被拒绝。')
+    } else if (perspective.text !== '暂未匹配到已核对来源的知识卡。') throw new Error('无出处的解释已被拒绝。')
   }
   const dangerous = /你(?:患有|属于|就是)|诊断为|建议服用|服用.{0,12}(?:克|毫克)|停药|治疗方案|长期趋势|PHQ.?9|GAD.?7|气虚证|肝郁证/i
   if (dangerous.test(`${result.reply} ${result.notice} ${result.help ?? ''}`)) throw new Error('服务输出超出健康教育范围，已拒绝显示。')

@@ -4,7 +4,7 @@ MindBody 是一款移动端优先的身心记录和自我观察工具，采用 u
 
 ## 当前进度
 
-更新日期为 2026-12-30，当前版本为 **0.8.0**。本次整理了 V0.7 之后增加的功能，并优化 8 个页面的移动端交互。[功能地图与实现说明](docs/IMPLEMENTATION_V0.8.md) · [验证记录](docs/VALIDATION_V0.8.md) · [开发路线](docs/ROADMAP.md)
+更新日期为 2026-12-30，当前版本为 **0.9.0**。在首页「探索」旁点击「双视角知识库」，无需健康记录即可查阅。试试「睡眠研究」，对读两篇研究。[检索与 Agent 学习路线](docs/KNOWLEDGE_STUDY.md) · [来源清单及验收](docs/IMPLEMENTATION_V0.9.md) · [开发路线](docs/ROADMAP.md)
 
 | 功能 | 状态 |
 | --- | --- |
@@ -17,7 +17,7 @@ MindBody 是一款移动端优先的身心记录和自我观察工具，采用 u
 | 7 天 / 30 天趋势 | 情绪、压力、精力、睡眠四项图表和逐日数值；缺失留白、0 小时有效 |
 | 身心洞察 | 今日/7 日程序事实、独立心理与中医知识卡、来源与局限、三种对话视角、自选一项微行动 |
 | 本机 FastAPI | 默认 Mock；可配置兼容 JSON Schema 的真实模型，密钥仅在服务端 |
-| 知识库维护 | 来源/卡片分离、独立专业审核/授权、草稿/版本/归档 CLI、每域 Top-K、快照哈希门禁；仍保留 4 张教育示例 |
+| 知识库维护 | 来源/卡片分离、独立专业审核/授权、草稿/版本/归档 CLI、每域 Top-K、快照哈希门禁；12 个来源、20 张卡，均已核对来源，均未经过专业人员审核 |
 | 求助与危机转介 | 洞察页常驻求助资源（12356 等经核实热线）、急性危险固定引导与免责说明；危险问题仍阻断外部调用 |
 | 自评筛查（GAD-7） | 用户逐题作答、程序算分、分数区间与求助转介；明确标注自评≠诊断，结果仅本机保存、可看历史 |
 | 测评中心 | 状态筛查（GAD-7/PHQ-9/WHO-5）、中医九种体质、大五人格与 MBTI 风格；统一「作答+程序计分+转介」，全部标注自评≠诊断；单分量表可看历次分数趋势 |
@@ -144,6 +144,8 @@ src/
   pages/insight/index.vue  双视角、来源、逐次授权、对话与微行动
   pages/screening/index.vue  测评中心列表页（按分类展示 6 个测评）
   pages/screening/take.vue   通用作答页（作答、程序计分、结果与转介、历史）
+  pages/knowledge/index.vue  离线浏览、分域筛选、原文定位及研究要素
+  components/StudyDetails.vue  论文设计、比较、结局与 DOI
   pages/digest/index.vue     今日精选页（读取本地抓取的每日精选）
   pages/weekly/index.vue     本周回顾页（7 天记录、测评趋势与教育卡）
   assets/lake.svg、static/    首页插画、标志与本地图标
@@ -228,6 +230,7 @@ docs/
   VALIDATION_V0.6.md         V0.6 历史检查
   IMPLEMENTATION_V0.7.md、VALIDATION_V0.7.md  知识库交接与验收
   IMPLEMENTATION_V0.8.md、VALIDATION_V0.8.md  界面、功能地图与验收
+  IMPLEMENTATION_V0.9.md、KNOWLEDGE_STUDY.md  知识库验收、来源查找与研究路线
   KNOWLEDGE_BASE.md、KNOWLEDGE_MAINTENANCE.md、KNOWLEDGE_RETRIEVAL.md  知识库教程
 AGENTS.md                 AI 与开发者的协作约定
 .gitignore                排除依赖、构建产物、私有数据与密钥文件
@@ -260,4 +263,4 @@ tsconfig.json             TypeScript 检查规则
 
 删除无法恢复：单条需确认日期，清空需两次确认。仅删除当前 v1 专用记录键，不清空整个网站存储。损坏或不兼容记录会阻止完整列表、导出和批量清空，原数据保持不动。批量删除不具备数据库事务能力，中途失败可能已删除一部分，会明确提示并重读。不要多标签同时修改记录。
 
-最新验收见 [V0.8 验证报告](docs/VALIDATION_V0.8.md)，交接见 [V0.8 实施说明](docs/IMPLEMENTATION_V0.8.md)；原洞察和存储契约继续保留。知识卡的 source_checked 只表示核对来源/转述，并非临床审核。关键词风险规则不能覆盖所有危险表达；服务只用于本机开发，未实现公开服务所需的认证/限流。离线旧页面无法即时撤回静态知识，需刷新客户端；模型实连、小程序/App 未验证。本批次未部署或处理真实私人记录。
+最新验收见 [V0.9 交接与验收](docs/IMPLEMENTATION_V0.9.md)，原有页面见 [V0.8 实施说明](docs/IMPLEMENTATION_V0.8.md)。原洞察和存储契约继续保留。知识卡的 source_checked 只表示核对来源/转述，并非临床审核。关键词风险规则不能覆盖所有危险表达；服务只用于本机开发，未实现公开服务所需的认证/限流。离线旧页面无法即时撤回静态知识，需刷新客户端；模型实连、小程序/App 未验证。本批次未部署或处理真实私人记录。

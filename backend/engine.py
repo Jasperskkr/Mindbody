@@ -15,7 +15,7 @@ REFLECTIONS = {
     'context': '你愿意补充当时的生活情境吗？记录中的变化本身不能说明原因。',
     'rest': '你想怎样给今天留一点休息空间？是否行动由你自己决定。',
 }
-NO_MATCH = '暂无匹配的已审核知识，不强行解释。'
+NO_MATCH = '暂未匹配到已核对来源的知识卡。'
 HELP = ('如果此刻可能伤害自己或他人，或有急性身体危险，请立即拨打当地急救或报警电话（120/110），'
         '并请可信任的人陪伴。可拨打全国统一心理援助热线 12356。'
         '持续困扰或影响生活时，请联系合格的医疗或心理专业人员。此应用无法提供紧急救援。')
@@ -69,7 +69,7 @@ def compose(request, status, selected, reflection='notice', notice=''):
     perspectives = []
     for domain in domains:
         card = selected.get(domain)
-        perspectives.append(Perspective(domain=domain, title='心理学视角' if domain == 'psychology' else '中医理论视角',
+        perspectives.append(Perspective(domain=domain, title='心理学视角' if domain == 'psychology' else '中医相关视角',
                                         text=card['content'] if card else NO_MATCH,
                                         citationIds=[card['id']] if card else [],
                                         uncertainty=card['uncertainty'] if card else '当前检索没有结果。'))
@@ -108,9 +108,9 @@ def generate(request, settings, cards=None, model_call=None):
     candidates = retrieve(request, cards)
     selected = {domain: next((card for card in candidates if card['domain'] == domain), None) for domain in ['psychology', 'tcm']}
     if not candidates:
-        return compose(request, 'fallback', selected, notice='未检索到匹配的审核知识，未调用模型，不强行解释。')
+        return compose(request, 'fallback', selected, notice='未检索到匹配的来源核对卡片，未调用模型，不强行解释。')
     if request.serviceMode == 'mock':
-        return compose(request, 'mock', selected, notice='Mock 模板 · 已调用本机服务，未调用外部模型。解释来自已审核教育卡片。')
+        return compose(request, 'mock', selected, notice='Mock 模板 · 已调用本机服务，未调用外部模型。解释来自已核对来源的教育卡片。')
     if not settings.available:
         return compose(request, 'fallback', selected, notice='真实模型未启用或配置不完整，已降级为教育模板。')
     if request.consent.providerHost != settings.host or request.consent.model != settings.model:
@@ -129,8 +129,8 @@ def generate(request, settings, cards=None, model_call=None):
                     raise ValueError('未知或越域引用')
                 chosen[domain] = card
         if not any(chosen.values()):
-            return compose(request, 'fallback', chosen, notice='模型未选择适合的审核知识，不强行解释。')
-        return compose(request, 'llm', chosen, result.reflectionId, notice='AI 辅助选择知识卡与反思问题；解释正文为审核文案，数值由程序计算。')
+            return compose(request, 'fallback', chosen, notice='模型未选择适合的知识卡，不强行解释。')
+        return compose(request, 'llm', chosen, result.reflectionId, notice='AI 辅助选择知识卡与反思问题；解释正文来自已核对来源的卡片，数值由程序计算。')
     except Exception:
         # 不返回供应商异常、密钥或请求内容，不把失败伪装成 AI 成功。
         return compose(request, 'fallback', selected, notice='模型调用或输出校验失败，已降级为教育模板，未采用模型输出。')

@@ -36,6 +36,17 @@ class Authorization(StrictModel):
         return self
 
 
+class Study(StrictModel):
+    """论文的研究范围。不能用书目元数据推断疗效或证据等级。"""
+    doi: str = Field(pattern=r'^10\.\d{4,9}/\S+$')
+    authors: str = Field(pattern=r'\S')
+    year: int = Field(strict=True, ge=1600, le=9999)
+    design: str = Field(pattern=r'\S')
+    population: str = Field(pattern=r'\S')
+    comparison: str = Field(pattern=r'\S')
+    outcome: str = Field(pattern=r'\S')
+
+
 class SourceDocument(StrictModel):
     id: str = Field(pattern=r'^SRC-[A-Z0-9-]+$')
     version: int = Field(strict=True, ge=1)
@@ -47,6 +58,18 @@ class SourceDocument(StrictModel):
     lifecycle: Literal['active', 'archived']
     verification: Verification
     authorization: Authorization
+    study: Study | None = None
+
+    @model_validator(mode='after')
+    def check_study(self):
+        if self.documentType == 'research_paper':
+            if self.verification.status == 'source_checked' and self.study is None:
+                raise ValueError('核对研究论文前须补全 DOI 与研究范围')
+        elif self.study is not None:
+            raise ValueError('仅研究论文可登记研究范围')
+        if not self.title.strip() or not self.publisher.strip() or not self.verification.note.strip():
+            raise ValueError('题名、发布者与来源核对说明不能为空白')
+        return self
 
 
 class CardReview(StrictModel):
@@ -98,8 +121,15 @@ class KnowledgeCard(StrictModel):
             raise ValueError('关键词不能为空')
         if self.review.version != self.version:
             raise ValueError('审核版本须与卡片版本一致')
-        if self.review.status == 'source_checked' and (not self.content.strip() or not self.uncertainty.strip() or self.review.checkedAt is None):
-            raise ValueError('已核对卡片必须有正文、局限和核对日期')
+        if self.review.status == 'source_checked':
+            if self.sourceLocator.strip() == '待补充原文定位':
+                raise ValueError('须用实际原文定位替换草稿占位符')
+            if self.review.checkedAt is None or not all(value.strip() for value in (
+                self.title, self.content, self.uncertainty, self.sourceLocator, self.review.scope
+            )):
+                raise ValueError('已核对卡片必须有标题、正文、局限、原文定位、核对范围和日期')
+            if self.evidenceType == 'modern_research' and (self.tags or not self.keywords):
+                raise ValueError('研究卡仅按明确关键词检索，不按日常分值字段推荐')
         return self
 
 

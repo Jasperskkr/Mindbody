@@ -60,9 +60,15 @@ def validate(sources, cards, policy):
     if len(set(identifiers)) != len(identifiers):
         raise ValueError('存在重复 ID')
     source_map = {}
+    dois = set()
     warnings = []
     for raw in sources:
         source = SourceDocument.model_validate(raw)
+        if source.study:
+            doi = source.study.doi.lower()
+            if doi in dois:
+                raise ValueError('重复 DOI，请引用同一来源 ID')
+            dois.add(doi)
         source_map[source.id] = source
         if source.authorization.status == 'unknown':
             warnings.append(f'{source.id} 全文授权未知；仅按明确用途使用，不能复制全文')
@@ -137,6 +143,10 @@ def score_expression(node, target):
         return "sum(tag in tags for tag in card['tags'])" if target == 'py' else 'card.tags.filter(tag => tags.includes(tag)).length'
     if node == {'op': 'keyword_matches'}:
         return "sum(word in question for word in card['keywords'])" if target == 'py' else 'card.keywords.filter(word => question.includes(word)).length'
+    if node == {'op': 'longest_keyword_length'}:
+        # 只取最长命中，避免“太极”和“太极拳”重复加分。两端都按 Unicode 码点计数。
+        return ("max((len(word) for word in card['keywords'] if word in question), default=0)" if target == 'py'
+                else 'card.keywords.reduce((n, word) => question.includes(word) ? Math.max(n, Array.from(word).length) : n, 0)')
     raise ValueError('未知或不安全的评分表达式')
 
 
@@ -230,7 +240,7 @@ def edit(directory, command, identifier, **options):
             item.update(patch)
             if is_card:
                 item['review'].update(status='draft', checkedAt=None, scope='内容已修改，待重新核对')
-                item['professionalReview'] = dict(status='not_reviewed', reviewer=None, qualification=None, reviewedAt=None, note='内容修改，原专业审核不再沿用')
+                item['professionalReview'] = dict(status='not_reviewed', reviewer=None, qualification=None, reviewedAt=None, note='当前版本尚未经过专业人员审核')
                 source = next((source for source in sources if source['id'] == item['sourceId']), None)
                 if source:
                     item['sourceVersion'] = source['version']
@@ -268,10 +278,30 @@ def edit(directory, command, identifier, **options):
         write(directory / f'{domain}.json', [card for card in cards if card['domain'] == domain])
 
 
+def study(topic):
+    """只读学习工具。先确认发布版本，再按领域返回原卡和出处，不生成跨域结论。"""
+    if not topic.strip():
+        raise ValueError('请输入公开学习主题')
+    snapshot = build(ROOT / 'knowledge', check=True)
+    from backend.generated_ranking import rank_knowledge
+    sources = {source['id']: source for source in snapshot['sources']}
+    matches = rank_knowledge(snapshot['cards'], [], topic.strip(), DOMAINS, snapshot['policy']['topK'])
+    result = {domain: [] for domain in DOMAINS}
+    for card in matches:
+        source = sources[card['sourceId']]
+        result[card['domain']].append({
+            'card': card, 'study': source.get('study'), 'verification': source['verification'],
+            'authorization': source['authorization'],
+        })
+    return {'knowledgeHash': snapshot['knowledgeHash'], 'results': result,
+            'boundary': '空列表表示未命中。共同关键词不证明概念等价、因果或个人疗效。'}
+
+
 def main():
     parser = argparse.ArgumentParser(description='MindBody 知识维护：不会访问健康数据')
     parser.add_argument('--root', type=Path, default=ROOT / 'knowledge', help='知识目录（测试请用临时目录）')
     subs = parser.add_subparsers(dest='command', required=True)
+    subs.add_parser('study', help='只读检索已发布知识，不输入个人记录').add_argument('--topic', required=True)
     for command in ('validate', 'build', 'check'):
         subs.add_parser(command)
     for command in ('draft', 'revise', 'archive', 'verify-source', 'review-card', 'professional-review', 'add-source'):
@@ -296,6 +326,11 @@ def main():
     args = vars(parser.parse_args())
     directory, command = args.pop('root'), args.pop('command')
     try:
+        if command == 'study':
+            if directory.resolve() != (ROOT / 'knowledge').resolve():
+                raise ValueError('学习工具只读取与本项目检索代码匹配的正式快照')
+            print(json.dumps(study(args['topic']), ensure_ascii=False, indent=2))
+            return 0
         if command in ('build', 'check'):
             project = ROOT if directory.resolve() == (ROOT / 'knowledge').resolve() else directory.resolve().parent
             result = build(directory, project=project, check=command == 'check')

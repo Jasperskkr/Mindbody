@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import PageHeader from '../../components/PageHeader.vue'
+import StudyDetails from '../../components/StudyDetails.vue'
 import { computed, nextTick, ref } from 'vue'
 import { onShow, onHide } from '@dcloudio/uni-app'
 import type { DailyContext, DailyInsight, InsightConversation, InsightRequest, InsightServiceMode, ServiceInfo } from '../../types/insight'
@@ -152,6 +153,8 @@ function openRecord() { uni.navigateTo({ url: '/pages/record/index' }) }
             <text class="detail-line">来源：{{ view.citation.sourceTitle }}（{{ view.citation.publisher }}）</text>
             <text class="detail-line">材料类型：{{ documentTypeLabel[view.citation.documentType] }} · {{ evidenceLabel[view.citation.evidenceType] }}</text>
             <text class="detail-line">段落定位：{{ view.citation.locator }}</text>
+            <text class="detail-line">{{ view.citation.cardId }} v{{ view.citation.cardVersion }} · {{ view.citation.sourceId }} v{{ view.citation.sourceVersion }}</text>
+            <StudyDetails v-if="view.citation.study" :study="view.citation.study" />
             <text class="detail-line">核对：{{ view.citation.reviewScope }}（{{ view.citation.checkedAt ?? '未记录日期' }}）</text>
             <text class="detail-line">专业审核：{{ view.citation.professionalReviewNote }}</text>
             <text class="detail-line">授权：{{ view.citation.authorizationNote }}</text>

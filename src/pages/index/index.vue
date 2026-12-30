@@ -71,6 +71,10 @@ function openDigest() {
 function openWeekly() {
   uni.navigateTo({ url: '/pages/weekly/index', fail: () => uni.showToast({ title: '暂时无法打开本周回顾，请重试。', icon: 'none' }) })
 }
+function openKnowledge() {
+  uni.navigateTo({ url: '/pages/knowledge/index', fail: () => uni.showToast({ title: '暂时无法打开知识库，请重试。', icon: 'none' }) })
+}
+
 const entries = [
   { icon: 'history', title: '历史趋势', detail: '查看记录与变化', open: openHistory },
   { icon: 'weekly', title: '本周回顾', detail: '回看七天记录与自评', open: openWeekly },
@@ -131,6 +135,10 @@ const entries = [
 
     <view class="section-head">
       <text class="section-title" role="heading" aria-level="2">探索</text>
+      <button class="library-link" role="button" tabindex="0" @click="openKnowledge"
+        @keyup.enter.stop.prevent="openKnowledge" @keydown.space.prevent @keyup.space.stop.prevent="openKnowledge">
+        双视角知识库 ›
+      </button>
     </view>
     <view class="entry-grid">
       <button v-for="entry in entries" :key="entry.icon" class="entry-card"
@@ -171,6 +179,7 @@ const entries = [
 .record-button image { width: 20px; height: 20px; }
 .section-head { margin: 26px 2px 13px; }
 .section-title { font-size: 20px; font-weight: 650; }
+.library-link { font-weight: 600; background: transparent; padding: 10px 0 10px 14px; margin: -6px 0; }
 .status { color: #66736b; font-size: 13px; }
 .status::before { content: ''; display: inline-block; margin: 0 6px 2px 0; width: 7px; height: 7px; border-radius: 50%; background: #b6bfb8; }
 .recorded { color: var(--accent); }

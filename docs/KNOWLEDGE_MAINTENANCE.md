@@ -1,6 +1,6 @@
 # 知识库维护：从新文献到可检索卡片
 
-对应 V0.7。命令在项目根目录执行；使用 README 配置好的 `.venv`。所有命令只访问知识文件，不访问或迁移健康记录。
+对应 V0.9。命令在项目根目录执行；使用 README 配置好的 `.venv`。所有命令只访问知识文件，不访问或迁移健康记录。
 
 ## 常用命令
 
@@ -30,7 +30,7 @@ pnpm knowledge:check
   "publisher": "虚构发布者",
   "url": "https://example.com/source",
   "domains": ["psychology"],
-  "documentType": "research_paper",
+  "documentType": "public_health_guidance",
   "lifecycle": "active",
   "verification": {"status": "unverified", "checkedAt": null, "note": "尚未核对"},
   "authorization": {
@@ -111,7 +111,7 @@ pnpm check
 - 修改来源：重新核对来源后，相关卡也要重新 review-card 绑定新版本，不自动沿用旧内容结论。
 - 修改权重/Top-K：编辑 retrieval.json 并递增 version，再 build/check。不能单独修改前端或 Python 评分代码。
 
-build 后未重启的 V0.7 API 会返回 503，而不是继续提供旧内容；前端新旧哈希不同则准备调用时拒绝传输，POST 又核对一次。离线网页中的旧静态预览不能被远程即时撤回，必须刷新/重新发布网页；这项限制需要如实保留。
+build 后未重启的本机 API 会返回 503，而不是继续提供旧内容；前端新旧哈希不同则准备调用时拒绝传输，POST 又核对一次。离线网页中的旧静态预览不能被远程即时撤回，必须刷新/重新发布网页；这项限制需要如实保留。
 
 ## 隔离练习与故障恢复
 
@@ -119,4 +119,14 @@ build 后未重启的 V0.7 API 会返回 503，而不是继续提供旧内容；
 
 校验失败时先修复明确的源文件错误；不要清除 manifest 来绕过版本检查。手改已发布内容但未升版本会被拒绝。多文件构建不是数据库事务；中途失败可能留下一部分生成文件，check/服务完整性门禁会拒绝使用，修复后重跑 build 即可。避免一边维护知识一边请求洞察；不支持多人并发写入合并。
 
-维护工具不自动抓取网页，不测试链接当前是否仍可访问；核对来源与授权仍由维护者负责。当前 4 张卡沿用 V0.6 的核对日期，没有声称本轮重新核对全部原网页。
+维护工具不自动抓取网页，不测试链接当前是否仍可访问；核对来源与授权仍由维护者负责。V0.9 逐项核对的材料和限制见[来源清单](IMPLEMENTATION_V0.9.md)。
+
+
+## V0.9 如何添加研究论文
+
+上面的示例为普通健康教育来源。研究论文用 research_paper。未核对来源可先登记，转入 source_checked 前在 source 文件或 revise 补丁中加入 study 对象，参照 `knowledge/sources.json` 中的 SRC-SCOTT-SLEEP。
+
+- 录入 doi（不带解析器网址）、authors、year、design、population、comparison、outcome。当前版本要求可查的 DOI，没有 DOI 的论文只登记为未核对。相同 DOI 跨卡共用来源，不区分大小写。脚本校验格式，真实性需回到期刊与书目数据库核对。
+- 研究卡的 tags 保持空数组，keywords 填有辨识度的非空主题。写明原文具体段落，不能保留草稿的默认定位。注明哪些结果来自原文，哪些问题仍缺证据。专业审核单独记录。
+- 核对论文更正、撤回与版本。发现撤回时先用 archive 下架来源并重新生成、重启和刷新，再检查引用该 ID 的卡。修订时使用 revise、verify-source 和 review-card 完成新版本绑定。
+- 执行 `pnpm knowledge:build` 后用 `pnpm knowledge study --topic 睡眠研究` 检查两域命中、局限及版本。只输入公开主题，命令行历史可能保留参数。之后运行完整检查。

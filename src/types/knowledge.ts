@@ -1,5 +1,14 @@
 export type KnowledgeDomain = 'psychology' | 'tcm'
 export type KnowledgeReviewStatus = 'draft' | 'source_checked' | 'rejected'
+export interface Study {
+  doi: string
+  authors: string
+  year: number
+  design: string
+  population: string
+  comparison: string
+  outcome: string
+}
 export interface SourceDocument {
   id: string
   version: number
@@ -8,6 +17,7 @@ export interface SourceDocument {
   url: string
   domains: KnowledgeDomain[]
   documentType: 'public_health_guidance' | 'traditional_text' | 'terminology_standard' | 'research_paper'
+  study?: Study | null
   lifecycle: 'active' | 'archived'
   verification: { status: 'unverified' | 'source_checked'; checkedAt: string | null; note: string }
   authorization: { status: 'unknown' | 'permitted' | 'restricted'; license: string | null; allowedUses: ('metadata' | 'original_summary' | 'excerpt' | 'full_text')[]; note: string }

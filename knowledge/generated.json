@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "policy": {
-    "version": 1,
+    "version": 3,
     "topK": {
       "psychology": 2,
       "tcm": 2
@@ -17,18 +17,236 @@
           "args": [
             {
               "op": "constant",
-              "value": 2
+              "value": 5
             },
             {
-              "op": "keyword_matches"
+              "op": "longest_keyword_length"
             }
           ]
         }
       ]
     }
   },
-  "implementationHash": "dd34613b1094eb11e615cac01e156ae1456c8e1705fcb4bd2890c1b2c8868ef3",
+  "implementationHash": "034607485770e54385a4964777b9134ea7ef870cddeba19166c290237387835f",
   "cards": [
+    {
+      "id": "PSY-DIARY-01",
+      "domain": "psychology",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "睡眠日记还可以记什么",
+      "tags": [
+        "sleepHours"
+      ],
+      "keywords": [
+        "睡眠日记",
+        "午睡",
+        "小睡",
+        "入睡时间",
+        "起床时间",
+        "咖啡因"
+      ],
+      "content": "睡眠日记可以把上床、夜间醒来、早晨起床和白天小睡分开记。还可回顾运动和含咖啡因饮品的时间，帮助描述当天的生活背景。",
+      "uncertainty": "本应用的睡眠时长字段只保存一个数值。日记里的时间先后无法单独证明哪件事影响了睡眠。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-CDC-SLEEP",
+      "sourceVersion": 2,
+      "sourceLocator": "Keeping a sleep diary 条目列表",
+      "evidenceType": "public_health_guidance",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "About Sleep",
+        "publisher": "美国疾病控制与预防中心（CDC）",
+        "url": "https://www.cdc.gov/sleep/about/index.html",
+        "locator": "Keeping a sleep diary 条目列表"
+      }
+    },
+    {
+      "id": "PSY-JOURNAL-01",
+      "domain": "psychology",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "把压力事件和应对方式分开记",
+      "tags": [
+        "stress"
+      ],
+      "keywords": [
+        "压力日记",
+        "触发因素",
+        "触发点",
+        "应对方式",
+        "事件记录"
+      ],
+      "content": "记录可以帮助自己回想压力在什么情境下出现，以及尝试过哪些应对方式。例如分别写下发生了什么、自己做了什么、之后感受如何。",
+      "uncertainty": "三项记录是本应用的学习示例。回忆会有遗漏，也不能只凭一次记录认定某种方法有效。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-NIMH-STRESS",
+      "sourceVersion": 2,
+      "sourceLocator": "Coping With Stress and Anxiety 首段及 Keep a journal 条目",
+      "evidenceType": "public_health_guidance",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "I’m So Stressed Out! Fact Sheet",
+        "publisher": "美国国家心理健康研究所（NIMH）",
+        "url": "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet",
+        "locator": "Coping With Stress and Anxiety 首段及 Keep a journal 条目"
+      }
+    },
+    {
+      "id": "PSY-META-01",
+      "domain": "psychology",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "睡眠质量与心理健康，综述研究了什么",
+      "tags": [],
+      "keywords": [
+        "睡眠研究",
+        "睡眠与心理",
+        "睡眠和情绪",
+        "睡眠干预",
+        "荟萃分析",
+        "睡眠质量研究"
+      ],
+      "content": "Scott 等汇总了 65 项随机试验。入选的干预已显示睡眠质量相对对照显著改善，合并结果中，后续心理健康综合指标平均也有改善。",
+      "uncertainty": "研究筛选了确实改善睡眠质量的干预。不能推广到任意睡眠方法、单纯延长睡眠时长或某个人，也没有据此验证中医理论。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-SCOTT-SLEEP",
+      "sourceVersion": 2,
+      "sourceLocator": "馆藏 PDF 第 2 页 Summary、第 3 页 Methods / Eligibility criteria",
+      "evidenceType": "modern_research",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "核对研究对象、对照、测量指标与结论。未重算数据，未做独立偏倚评估。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "Improving sleep quality leads to better mental health: A meta-analysis of randomised controlled trials",
+        "publisher": "Sleep Medicine Reviews · Elsevier",
+        "url": "https://eprints.whiterose.ac.uk/178923/7/1-s2.0-S1087079221001416-main.pdf",
+        "locator": "馆藏 PDF 第 2 页 Summary、第 3 页 Methods / Eligibility criteria"
+      }
+    },
+    {
+      "id": "PSY-NEWS-01",
+      "domain": "psychology",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "刷完消息后，留意自己的感受",
+      "tags": [
+        "stress"
+      ],
+      "keywords": [
+        "刷屏",
+        "新闻",
+        "消息推送",
+        "社交媒体",
+        "信息过载"
+      ],
+      "content": "长时间关注电视或社交媒体上的新闻，可能让部分人更紧张。可以留意自己在看消息之前和之后有什么变化，看看是否想调整接触新闻的时间。",
+      "uncertainty": "这是一般性的媒体使用提醒，没有适用于所有人的时长上限。一次前后变化不足以确定因果。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-WHO-STRESS",
+      "sourceVersion": 2,
+      "sourceLocator": "How can I manage stress? / Limit time following news",
+      "evidenceType": "public_health_guidance",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "Stress",
+        "publisher": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/stress",
+        "locator": "How can I manage stress? / Limit time following news"
+      }
+    },
+    {
+      "id": "PSY-QUALITY-01",
+      "domain": "psychology",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "睡够了，为什么还想记下醒来的感觉",
+      "tags": [
+        "sleepHours",
+        "energy"
+      ],
+      "keywords": [
+        "睡眠质量",
+        "醒来",
+        "疲倦",
+        "睡不醒",
+        "夜醒",
+        "睡够",
+        "白天犯困"
+      ],
+      "content": "睡眠时长只描述睡了多久。夜间是否反复醒来、醒后有没有恢复感，也是理解睡眠体验的线索。两个时长相同的夜晚，第二天的精力感受可能不同。",
+      "uncertainty": "主观感受不能替代专业评估，也不能根据疲倦推断睡眠障碍或其他疾病。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-CDC-SLEEP",
+      "sourceVersion": 2,
+      "sourceLocator": "Sleep quality 及其下列举的睡眠质量表现",
+      "evidenceType": "public_health_guidance",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "About Sleep",
+        "publisher": "美国疾病控制与预防中心（CDC）",
+        "url": "https://www.cdc.gov/sleep/about/index.html",
+        "locator": "Sleep quality 及其下列举的睡眠质量表现"
+      }
+    },
     {
       "id": "PSY-SELFCARE-01",
       "domain": "psychology",
@@ -46,19 +264,19 @@
         "心理",
         "记录"
       ],
-      "content": "自我关怀可以从留意自己的需要开始。可以给当下的感受起一个名字，再由自己决定是否继续记录或与信任的人交流。这里的每日分值是自我记录，不能用来推断心理疾病。",
+      "content": "自我关怀包括关注自己的需要，也可以是与信任的人保持联系。对方可以倾听，也可能提供实际帮助。回看记录时，可以想想自己此刻更需要哪一种支持。",
       "uncertainty": "参考公共心理健康教育材料作原创转述；不是心理治疗。单次感受无法说明持续状态或原因。",
       "evidenceType": "public_health_guidance",
       "review": {
         "status": "source_checked",
-        "checkedAt": "2026-11-19",
-        "scope": "已核对原网页自我关怀与社会支持段落；未作临床有效性审核",
-        "version": 1
+        "checkedAt": "2026-12-30",
+        "scope": "逐段核对：How can I take care of my mental health? / Stay connected。仅依据该段介绍概念，观察提示为应用原创。",
+        "version": 5
       },
-      "version": 1,
+      "version": 5,
       "lifecycle": "active",
       "sourceId": "SRC-NIMH-SELFCARE",
-      "sourceVersion": 1,
+      "sourceVersion": 2,
       "sourceLocator": "How can I take care of my mental health? / Stay connected",
       "contentOrigin": "original_summary",
       "professionalReview": {
@@ -66,7 +284,7 @@
         "reviewer": null,
         "qualification": null,
         "reviewedAt": null,
-        "note": "沿用 V0.6 来源核对结果，未经过合格专业人员审核"
+        "note": "当前版本尚未经过专业人员审核"
       },
       "source": {
         "title": "Caring for Your Mental Health",
@@ -93,14 +311,14 @@
       "evidenceType": "public_health_guidance",
       "review": {
         "status": "source_checked",
-        "checkedAt": "2026-11-19",
-        "scope": "已核对原网页 Make sleep a priority 段落并原创转述；未作临床有效性审核",
-        "version": 1
+        "checkedAt": "2026-12-30",
+        "scope": "逐段核对：How can I take care of my mental health? / Make sleep a priority。仅依据该段介绍概念，观察提示为应用原创。",
+        "version": 2
       },
-      "version": 1,
+      "version": 2,
       "lifecycle": "active",
       "sourceId": "SRC-NIMH-SELFCARE",
-      "sourceVersion": 1,
+      "sourceVersion": 2,
       "sourceLocator": "How can I take care of my mental health? / Make sleep a priority",
       "contentOrigin": "original_summary",
       "professionalReview": {
@@ -115,6 +333,139 @@
         "publisher": "NIMH",
         "url": "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health",
         "locator": "How can I take care of my mental health? / Make sleep a priority"
+      }
+    },
+    {
+      "id": "PSY-STRESS-01",
+      "domain": "psychology",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "同一件事，每个人的压力反应可能不同",
+      "tags": [
+        "stress",
+        "mood"
+      ],
+      "keywords": [
+        "压力反应",
+        "烦躁",
+        "易怒",
+        "注意力",
+        "难以集中",
+        "紧张"
+      ],
+      "content": "压力有时表现为烦躁，有时让人难以集中注意力或放松。面对类似的事，不同人的感受和应对方式也会不同。回看时，可以把当时发生的事和自己的反应分开描述。",
+      "uncertainty": "这些表现也可能有其他原因。记录无法确定原因，也不适合用来比较谁更能承受压力。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-WHO-STRESS",
+      "sourceVersion": 2,
+      "sourceLocator": "What are the signs of stress? / Does everyone respond to stress the same way?",
+      "evidenceType": "public_health_guidance",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "Stress",
+        "publisher": "世界卫生组织（WHO）",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/stress",
+        "locator": "What are the signs of stress? / Does everyone respond to stress the same way?"
+      }
+    },
+    {
+      "id": "PSY-SUPPORT-01",
+      "domain": "psychology",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "有多少联系，和感到被支持是两件事",
+      "tags": [
+        "mood"
+      ],
+      "keywords": [
+        "孤独",
+        "社会支持",
+        "归属感",
+        "社交",
+        "人际关系",
+        "陪伴"
+      ],
+      "content": "理解社会联结时，可以分别看联系的数量、关系的质量，以及这些联系能否满足自己的需要。有人愿意听你说话和有人能帮忙处理具体事务，是不同形式的支持。",
+      "uncertainty": "联系人数量不能直接衡量孤独感。这里没有提供社交达标线，也不从情绪分值推断人际关系。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-CDC-SOCIAL",
+      "sourceVersion": 2,
+      "sourceLocator": "Overview 与 How it works 中的社会联结定义和支持形式",
+      "evidenceType": "public_health_guidance",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "Social Connection",
+        "publisher": "美国疾病控制与预防中心（CDC）",
+        "url": "https://www.cdc.gov/social-connectedness/about/index.html",
+        "locator": "Overview 与 How it works 中的社会联结定义和支持形式"
+      }
+    },
+    {
+      "id": "PSY-WORRY-01",
+      "domain": "psychology",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "压力和焦虑有哪些相似与不同",
+      "tags": [
+        "stress",
+        "mood"
+      ],
+      "keywords": [
+        "焦虑",
+        "担心",
+        "担忧",
+        "忐忑",
+        "不安"
+      ],
+      "content": "压力常能联系到具体的外部事件。焦虑也可能在眼前没有明显威胁时持续出现。两者都可能影响身心。值得留意的是，困扰持续了多久，有没有妨碍日常生活。",
+      "uncertainty": "这种区分仅用于理解体验，不能用它自我诊断。若困扰持续或难以应对，可以寻求专业支持。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-NIMH-STRESS",
+      "sourceVersion": 2,
+      "sourceLocator": "Stress vs. Anxiety 比较表；Coping With Stress and Anxiety 后的求助提示",
+      "evidenceType": "public_health_guidance",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "I’m So Stressed Out! Fact Sheet",
+        "publisher": "美国国家心理健康研究所（NIMH）",
+        "url": "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet",
+        "locator": "Stress vs. Anxiety 比较表；Coping With Stress and Anxiety 后的求助提示"
       }
     },
     {
@@ -140,14 +491,14 @@
       "evidenceType": "traditional_text",
       "review": {
         "status": "source_checked",
-        "checkedAt": "2026-11-19",
-        "scope": "已核对上古天真论开篇起居有常、不妄作劳的原文；仅原创转述公版古文，无现代译注复制，未作临床有效性审核",
-        "version": 1
+        "checkedAt": "2026-12-30",
+        "scope": "逐段核对：上古天真论篇第一，岐伯首段答语（起居与劳作）。仅依据该段介绍概念，观察提示为应用原创。",
+        "version": 2
       },
-      "version": 1,
+      "version": 2,
       "lifecycle": "active",
       "sourceId": "SRC-SUWEN-01",
-      "sourceVersion": 1,
+      "sourceVersion": 2,
       "sourceLocator": "上古天真论篇第一，岐伯首段答语（起居与劳作）",
       "contentOrigin": "original_summary",
       "professionalReview": {
@@ -165,6 +516,50 @@
       }
     },
     {
+      "id": "TCM-EMOTION-01",
+      "domain": "tcm",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "情志养生中的情绪调节",
+      "tags": [
+        "mood",
+        "stress"
+      ],
+      "keywords": [
+        "情志",
+        "情绪调节",
+        "情绪变化",
+        "情绪波动",
+        "心态"
+      ],
+      "content": "中医养生教育中的情志调养关注情绪的调节和内心的安宁。读到这一概念时，可以先描述自己经历的情绪变化，再区分哪些是自己的感受，哪些是书中的解释。",
+      "uncertainty": "这里介绍传统养生概念。不能把某种情绪直接对应到脏腑病变，也不能替代心理学评估。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-CN-LITERACY",
+      "sourceVersion": 2,
+      "sourceLocator": "三、常用养生保健内容，第（二十七）条",
+      "evidenceType": "public_health_guidance",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "中国公民中医养生保健素养",
+        "publisher": "国家中医药管理局、国家卫生计生委（福田区健康教育所转载）",
+        "url": "https://www.szft.gov.cn/bmxx_qt/jkjy/jkzx/content/post_10799424.html",
+        "locator": "三、常用养生保健内容，第（二十七）条"
+      }
+    },
+    {
       "id": "TCM-FRAME-01",
       "domain": "tcm",
       "title": "先认识理论语言，再理解自己的记录",
@@ -175,50 +570,479 @@
         "sleepHours"
       ],
       "keywords": [
-        "中医",
+        "中医术语",
         "理论",
         "身心",
-        "睡眠",
-        "精力",
-        "压力",
-        "情绪",
         "阴阳",
-        "气"
+        "气的概念",
+        "证候",
+        "术语标准"
       ],
       "content": "中医有独立的理论与术语体系，可以作为了解传统身心观的教育视角。使用这些概念前，应先了解原有定义和语境。每日情绪、压力、精力或睡眠分值不能直接换算成中医证候，也不能据此判定体质。",
       "uncertainty": "此卡仅介绍中医术语的阅读边界，不提供个体辨证。WHO 的术语标准化出版物用于统一表达，不代表对某个疗法或个人判断的有效性背书。",
       "evidenceType": "terminology_standard",
       "review": {
         "status": "source_checked",
-        "checkedAt": "2026-11-19",
-        "scope": "已核对 WHO 术语出版物题名与用途；只作理论阅读导引，未引用未核实古籍或疗效结论",
-        "version": 1
+        "checkedAt": "2026-12-30",
+        "scope": "逐段核对：WHO 出版页 Overview，第二段，术语、概念与定义的统一用途。仅依据该段介绍概念，观察提示为应用原创。",
+        "version": 5
       },
-      "version": 1,
+      "version": 5,
       "lifecycle": "active",
       "sourceId": "SRC-WHO-TCM-TERMS",
-      "sourceVersion": 1,
-      "sourceLocator": "出版物介绍与术语标准化用途（2022）；本卡非古籍摘录",
+      "sourceVersion": 2,
+      "sourceLocator": "WHO 出版页 Overview，第二段，术语、概念与定义的统一用途",
       "contentOrigin": "original_summary",
       "professionalReview": {
         "status": "not_reviewed",
         "reviewer": null,
         "qualification": null,
         "reviewedAt": null,
-        "note": "沿用 V0.6 来源核对结果，未经过合格专业人员审核"
+        "note": "当前版本尚未经过专业人员审核"
       },
       "source": {
         "title": "WHO international standard terminologies on traditional Chinese medicine",
         "publisher": "WHO",
         "url": "https://www.who.int/publications/i/item/9789240042322",
-        "locator": "出版物介绍与术语标准化用途（2022）；本卡非古籍摘录"
+        "locator": "WHO 出版页 Overview，第二段，术语、概念与定义的统一用途"
+      }
+    },
+    {
+      "id": "TCM-LIFE-01",
+      "domain": "tcm",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "从四个方面回顾日常生活",
+      "tags": [
+        "mood",
+        "energy"
+      ],
+      "keywords": [
+        "生活方式",
+        "四大基石",
+        "饮食",
+        "日常生活",
+        "生活习惯"
+      ],
+      "content": "这份中医养生素养文件将情志、饮食、起居和运动并列讨论。阅读时，可以用这四个方面回顾一天，看看自己的记录已经覆盖了哪些方面。",
+      "uncertainty": "这是健康教育中的分类方式。四个方面没有换算成健康总分的规则，缺少一项记录也不代表身体失衡。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-CN-LITERACY",
+      "sourceVersion": 2,
+      "sourceLocator": "一、基本理念和知识，第（三）条",
+      "evidenceType": "public_health_guidance",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "中国公民中医养生保健素养",
+        "publisher": "国家中医药管理局、国家卫生计生委（福田区健康教育所转载）",
+        "url": "https://www.szft.gov.cn/bmxx_qt/jkjy/jkzx/content/post_10799424.html",
+        "locator": "一、基本理念和知识，第（三）条"
+      }
+    },
+    {
+      "id": "TCM-MOVEMENT-01",
+      "domain": "tcm",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "八段锦和太极拳在养生资料中的分类",
+      "tags": [
+        "energy"
+      ],
+      "keywords": [
+        "八段锦",
+        "五禽戏",
+        "六字诀",
+        "运动养生",
+        "传统运动"
+      ],
+      "content": "中医养生资料把八段锦、五禽戏、太极拳和六字诀列为传统运动养生项目。阅读相关研究时，可以先确认论文具体考察的是哪个项目。",
+      "uncertainty": "列入健康教育目录只说明项目属于这个类别。不同项目的练习内容和研究结果不能互相代替。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-CN-LITERACY",
+      "sourceVersion": 2,
+      "sourceLocator": "三、常用养生保健内容，第（二十九）条",
+      "evidenceType": "public_health_guidance",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "中国公民中医养生保健素养",
+        "publisher": "国家中医药管理局、国家卫生计生委（福田区健康教育所转载）",
+        "url": "https://www.szft.gov.cn/bmxx_qt/jkjy/jkzx/content/post_10799424.html",
+        "locator": "三、常用养生保健内容，第（二十九）条"
+      }
+    },
+    {
+      "id": "TCM-QIGONG-01",
+      "domain": "tcm",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "气功里的动作、呼吸与注意",
+      "tags": [],
+      "keywords": [
+        "气功",
+        "动功",
+        "静功",
+        "调息",
+        "呼吸",
+        "注意力"
+      ],
+      "content": "NCCIH 对气功的介绍同时涉及动作、呼吸和注意的调节。有的形式侧重身体活动，有的形式动作很少。阅读研究时，需要分清具体练习包含哪些成分。",
+      "uncertainty": "这是练习形式的描述。注意和呼吸都出现，不代表不同传统的练习具有相同机制，也不能由此推出疗效。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-NCCIH-QIGONG",
+      "sourceVersion": 2,
+      "sourceLocator": "What is qigong and how does it work? / Is qigong the same as tai chi?",
+      "evidenceType": "public_health_guidance",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "Qigong: What You Need To Know",
+        "publisher": "美国国立补充与整合健康中心（NCCIH）",
+        "url": "https://www.nccih.nih.gov/health/qigong-what-you-need-to-know",
+        "locator": "What is qigong and how does it work? / Is qigong the same as tai chi?"
+      }
+    },
+    {
+      "id": "TCM-READING-01",
+      "domain": "tcm",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "怎样辨别中医养生信息的用途",
+      "tags": [],
+      "keywords": [
+        "养生信息",
+        "健康素养",
+        "来源辨别",
+        "中医科普",
+        "证据类型"
+      ],
+      "content": "文件强调获取、甄别和应用中医药健康知识的能力。阅读一条养生信息时，可以先找出发布者，再区分它是在介绍传统概念、传播一般知识，还是报告一项研究。",
+      "uncertainty": "后两步是本应用提供的阅读提示。发布机构的名称和文章的传播量都不能单独证明具体做法有效。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-NHC-ACTION",
+      "sourceVersion": 2,
+      "sourceLocator": "附件 3 第 2 页，个人和家庭，第 1 项“主动了解中医药”",
+      "evidenceType": "public_health_guidance",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "中医药健康促进行动（附件 3）",
+        "publisher": "国家卫生健康委网站（附件发布平台）",
+        "url": "https://www.nhc.gov.cn/guihuaxxs/c100133/202504/b5d296bc536e42aa95baead98e792c67/files/1745214586421_69934.pdf",
+        "locator": "附件 3 第 2 页，个人和家庭，第 1 项“主动了解中医药”"
+      }
+    },
+    {
+      "id": "TCM-RHYTHM-01",
+      "domain": "tcm",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "顺时养生谈到哪些时间尺度",
+      "tags": [
+        "sleepHours",
+        "energy"
+      ],
+      "keywords": [
+        "顺时养生",
+        "昼夜",
+        "节气",
+        "换季",
+        "起居时间",
+        "作息规律"
+      ],
+      "content": "这份健康促进文件从昼夜变化和四时节气两个尺度讨论日常起居，并提到劳逸安排。回顾自己的作息时，可以把一天内的节奏和近期环境变化分开描述。",
+      "uncertainty": "这是一般健康促进材料，不能据此判断个人生物钟、体质或最佳作息。不同生活条件下的时间安排可能不同。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-NHC-ACTION",
+      "sourceVersion": 2,
+      "sourceLocator": "附件 3 第 2 页，个人和家庭，第 5 项“遵循顺时养生”",
+      "evidenceType": "public_health_guidance",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "中医药健康促进行动（附件 3）",
+        "publisher": "国家卫生健康委网站（附件发布平台）",
+        "url": "https://www.nhc.gov.cn/guihuaxxs/c100133/202504/b5d296bc536e42aa95baead98e792c67/files/1745214586421_69934.pdf",
+        "locator": "附件 3 第 2 页，个人和家庭，第 5 项“遵循顺时养生”"
+      }
+    },
+    {
+      "id": "TCM-SEASONS-01",
+      "domain": "tcm",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "古籍如何把四时和生活节奏放在一起",
+      "tags": [
+        "sleepHours"
+      ],
+      "keywords": [
+        "四气调神",
+        "四季",
+        "春夏秋冬",
+        "秋季",
+        "古籍",
+        "季节"
+      ],
+      "content": "《素问》按季节分别叙述起居与心志。对照春、夏、秋的段落，会发现同一篇里谈到了作息、活动和情绪等不同方面。",
+      "uncertainty": "所引为古籍在线转录本，未作版本校勘。古代时令论述不能确定现代个人应几点入睡，更不能据此调整治疗。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-SUWEN-01",
+      "sourceVersion": 2,
+      "sourceLocator": "《素问》四氣調神大論篇第二，春三月、夏三月、秋三月三段",
+      "evidenceType": "traditional_text",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "黄帝内经·素问第一卷",
+        "publisher": "古代文献原文，维基文库收录",
+        "url": "https://zh.wikisource.org/wiki/黃帝內經/素問第一卷",
+        "locator": "《素问》四氣調神大論篇第二，春三月、夏三月、秋三月三段"
+      }
+    },
+    {
+      "id": "TCM-TRIAL-01",
+      "domain": "tcm",
+      "version": 5,
+      "lifecycle": "active",
+      "title": "太极和常规运动，睡眠试验如何比较",
+      "tags": [],
+      "keywords": [
+        "太极",
+        "太极拳",
+        "太极研究",
+        "睡眠研究",
+        "运动与睡眠",
+        "客观睡眠"
+      ],
+      "content": "香港一项随机试验比较了太极、常规运动和无干预对照。相对对照组，两种运动组在部分客观睡眠指标上都出现小幅改善。研究没有发现太极在这些指标上优于常规运动。",
+      "uncertainty": "受试者为 60 岁及以上、有慢性失眠的人群，来自单中心。未检出差异不证明等效。结果不能外推至所有人或证明特定作用机制。",
+      "contentOrigin": "original_summary",
+      "sourceId": "SRC-SIU-TAICHI",
+      "sourceVersion": 2,
+      "sourceLocator": "Abstract / Design, Interventions, Main Outcomes, Results, Conclusions；Discussion / Limitations",
+      "evidenceType": "modern_research",
+      "review": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "scope": "核对研究对象、对照、测量指标与结论。未重算数据，未做独立偏倚评估。",
+        "version": 5
+      },
+      "professionalReview": {
+        "status": "not_reviewed",
+        "reviewer": null,
+        "qualification": null,
+        "reviewedAt": null,
+        "note": "当前版本尚未经过专业人员审核"
+      },
+      "source": {
+        "title": "Effects of Tai Chi or Exercise on Sleep in Older Adults With Insomnia: A Randomized Clinical Trial",
+        "publisher": "JAMA Network Open",
+        "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2776441",
+        "locator": "Abstract / Design, Interventions, Main Outcomes, Results, Conclusions；Discussion / Limitations"
       }
     }
   ],
   "sources": [
     {
+      "id": "SRC-CDC-SLEEP",
+      "title": "About Sleep",
+      "publisher": "美国疾病控制与预防中心（CDC）",
+      "url": "https://www.cdc.gov/sleep/about/index.html",
+      "domains": [
+        "psychology"
+      ],
+      "documentType": "public_health_guidance",
+      "authorization": {
+        "status": "unknown",
+        "license": null,
+        "allowedUses": [
+          "metadata",
+          "original_summary"
+        ],
+        "note": "未核实全文复制授权。仅登记书目信息和原创短转述，不收录原文。"
+      },
+      "version": 2,
+      "lifecycle": "active",
+      "verification": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "note": "核对 2024-05-15 页面中的睡眠质量与睡眠日记条目。"
+      }
+    },
+    {
+      "id": "SRC-CDC-SOCIAL",
+      "title": "Social Connection",
+      "publisher": "美国疾病控制与预防中心（CDC）",
+      "url": "https://www.cdc.gov/social-connectedness/about/index.html",
+      "domains": [
+        "psychology"
+      ],
+      "documentType": "public_health_guidance",
+      "authorization": {
+        "status": "unknown",
+        "license": null,
+        "allowedUses": [
+          "metadata",
+          "original_summary"
+        ],
+        "note": "未核实全文复制授权。仅登记书目信息和原创短转述，不收录原文。"
+      },
+      "version": 2,
+      "lifecycle": "active",
+      "verification": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "note": "核对 2024-05-15 页面中社会联结的定义与支持形式。"
+      }
+    },
+    {
+      "id": "SRC-CN-LITERACY",
+      "title": "中国公民中医养生保健素养",
+      "publisher": "国家中医药管理局、国家卫生计生委（福田区健康教育所转载）",
+      "url": "https://www.szft.gov.cn/bmxx_qt/jkjy/jkzx/content/post_10799424.html",
+      "domains": [
+        "tcm"
+      ],
+      "documentType": "public_health_guidance",
+      "authorization": {
+        "status": "unknown",
+        "license": null,
+        "allowedUses": [
+          "metadata",
+          "original_summary"
+        ],
+        "note": "未核实全文复制授权。仅登记书目信息和原创短转述，不收录原文。"
+      },
+      "version": 2,
+      "lifecycle": "active",
+      "verification": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "note": "核对 2014-05-16 公告署名、正文第（三）（二十七）（二十九）条。转载于 2023-08-23，保留原始年代。"
+      }
+    },
+    {
+      "id": "SRC-NCCIH-QIGONG",
+      "title": "Qigong: What You Need To Know",
+      "publisher": "美国国立补充与整合健康中心（NCCIH）",
+      "url": "https://www.nccih.nih.gov/health/qigong-what-you-need-to-know",
+      "domains": [
+        "tcm"
+      ],
+      "documentType": "public_health_guidance",
+      "authorization": {
+        "status": "unknown",
+        "license": null,
+        "allowedUses": [
+          "metadata",
+          "original_summary"
+        ],
+        "note": "未核实全文复制授权。仅登记书目信息和原创短转述，不收录原文。"
+      },
+      "version": 2,
+      "lifecycle": "active",
+      "verification": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "note": "核对气功的组成、动静形式和太极关系两节，不提取疗效推荐。"
+      }
+    },
+    {
+      "id": "SRC-NHC-ACTION",
+      "title": "中医药健康促进行动（附件 3）",
+      "publisher": "国家卫生健康委网站（附件发布平台）",
+      "url": "https://www.nhc.gov.cn/guihuaxxs/c100133/202504/b5d296bc536e42aa95baead98e792c67/files/1745214586421_69934.pdf",
+      "domains": [
+        "tcm"
+      ],
+      "documentType": "public_health_guidance",
+      "authorization": {
+        "status": "unknown",
+        "license": null,
+        "allowedUses": [
+          "metadata",
+          "original_summary"
+        ],
+        "note": "未核实全文复制授权。仅登记书目信息和原创短转述，不收录原文。"
+      },
+      "version": 2,
+      "lifecycle": "active",
+      "verification": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "note": "核对 PDF 标题及第 2 页个人和家庭部分第 1、3、4、5 项，仅用于健康促进教育。"
+      }
+    },
+    {
       "id": "SRC-NIMH-SELFCARE",
-      "version": 1,
+      "version": 2,
       "title": "Caring for Your Mental Health",
       "publisher": "NIMH",
       "url": "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health",
@@ -229,8 +1053,8 @@
       "lifecycle": "active",
       "verification": {
         "status": "source_checked",
-        "checkedAt": "2026-11-19",
-        "note": "已核对原网页自我关怀与社会支持段落；未作临床有效性审核"
+        "checkedAt": "2026-12-30",
+        "note": "核对机构原网页中的自我关怀、社会支持和睡眠小节。"
       },
       "authorization": {
         "status": "unknown",
@@ -243,8 +1067,104 @@
       }
     },
     {
+      "id": "SRC-NIMH-STRESS",
+      "title": "I’m So Stressed Out! Fact Sheet",
+      "publisher": "美国国家心理健康研究所（NIMH）",
+      "url": "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet",
+      "domains": [
+        "psychology"
+      ],
+      "documentType": "public_health_guidance",
+      "authorization": {
+        "status": "unknown",
+        "license": null,
+        "allowedUses": [
+          "metadata",
+          "original_summary"
+        ],
+        "note": "未核实全文复制授权。仅登记书目信息和原创短转述，不收录原文。"
+      },
+      "version": 2,
+      "lifecycle": "active",
+      "verification": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "note": "核对压力与焦虑比较表、应对段落及求助说明。"
+      }
+    },
+    {
+      "id": "SRC-SCOTT-SLEEP",
+      "title": "Improving sleep quality leads to better mental health: A meta-analysis of randomised controlled trials",
+      "publisher": "Sleep Medicine Reviews · Elsevier",
+      "url": "https://eprints.whiterose.ac.uk/178923/7/1-s2.0-S1087079221001416-main.pdf",
+      "domains": [
+        "psychology"
+      ],
+      "documentType": "research_paper",
+      "authorization": {
+        "status": "permitted",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "allowedUses": [
+          "metadata",
+          "original_summary"
+        ],
+        "note": "原作标明 CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/。本卡为中文原创概述，未复制图表或正文。"
+      },
+      "study": {
+        "doi": "10.1016/j.smrv.2021.101556",
+        "authors": "Scott AJ, Webb TL, Martyn-St James M, Rowse G, Weich S",
+        "year": 2021,
+        "design": "随机试验的系统综述与荟萃分析",
+        "population": "65 项试验，共 8,608 名参与者",
+        "comparison": "睡眠质量显著改善的干预与对照或其他干预比较",
+        "outcome": "后续心理健康综合指标及分项指标"
+      },
+      "version": 2,
+      "lifecycle": "active",
+      "verification": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "note": "核对 White Rose 馆藏出版版的题名、DOI、许可、摘要与纳入标准，未重算效应量。"
+      }
+    },
+    {
+      "id": "SRC-SIU-TAICHI",
+      "title": "Effects of Tai Chi or Exercise on Sleep in Older Adults With Insomnia: A Randomized Clinical Trial",
+      "publisher": "JAMA Network Open",
+      "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2776441",
+      "domains": [
+        "tcm"
+      ],
+      "documentType": "research_paper",
+      "authorization": {
+        "status": "permitted",
+        "license": "CC BY · 期刊 Article Information / Open Access 声明",
+        "allowedUses": [
+          "metadata",
+          "original_summary"
+        ],
+        "note": "原作标明 CC BY · 期刊 Article Information / Open Access 声明。本卡为中文原创概述，未复制图表或正文。"
+      },
+      "study": {
+        "doi": "10.1001/jamanetworkopen.2020.37199",
+        "authors": "Siu PM, Yu AP, Tam BT, et al.",
+        "year": 2021,
+        "design": "单中心、评估者设盲、三组随机对照试验",
+        "population": "香港 320 名 ≥60 岁的慢性失眠参与者",
+        "comparison": "12 周太极、12 周常规运动及无干预对照",
+        "outcome": "活动记录仪测得的睡眠效率、入睡后清醒时间及觉醒次数"
+      },
+      "version": 2,
+      "lifecycle": "active",
+      "verification": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "note": "核对期刊原文题名、DOI、摘要、局限及开放许可说明。仅转述组间结论。"
+      }
+    },
+    {
       "id": "SRC-SUWEN-01",
-      "version": 1,
+      "version": 2,
       "title": "黄帝内经·素问第一卷",
       "publisher": "古代文献原文，维基文库收录",
       "url": "https://zh.wikisource.org/wiki/黃帝內經/素問第一卷",
@@ -255,8 +1175,8 @@
       "lifecycle": "active",
       "verification": {
         "status": "source_checked",
-        "checkedAt": "2026-11-19",
-        "note": "已核对上古天真论开篇起居有常、不妄作劳的原文；仅原创转述公版古文，无现代译注复制，未作临床有效性审核"
+        "checkedAt": "2026-12-30",
+        "note": "核对在线转录本卷一上古天真论首段及四气调神大论春夏秋段。非校勘定本，仅作古籍阅读。"
       },
       "authorization": {
         "status": "unknown",
@@ -269,8 +1189,34 @@
       }
     },
     {
+      "id": "SRC-WHO-STRESS",
+      "title": "Stress",
+      "publisher": "世界卫生组织（WHO）",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/stress",
+      "domains": [
+        "psychology"
+      ],
+      "documentType": "public_health_guidance",
+      "authorization": {
+        "status": "unknown",
+        "license": null,
+        "allowedUses": [
+          "metadata",
+          "original_summary"
+        ],
+        "note": "未核实全文复制授权。仅登记书目信息和原创短转述，不收录原文。"
+      },
+      "version": 2,
+      "lifecycle": "active",
+      "verification": {
+        "status": "source_checked",
+        "checkedAt": "2026-12-30",
+        "note": "核对 2026-03-30 问答中压力表现、反应差异和新闻接触三节。"
+      }
+    },
+    {
       "id": "SRC-WHO-TCM-TERMS",
-      "version": 1,
+      "version": 2,
       "title": "WHO international standard terminologies on traditional Chinese medicine",
       "publisher": "WHO",
       "url": "https://www.who.int/publications/i/item/9789240042322",
@@ -281,8 +1227,8 @@
       "lifecycle": "active",
       "verification": {
         "status": "source_checked",
-        "checkedAt": "2026-11-19",
-        "note": "已核对 WHO 术语出版物题名与用途；只作理论阅读导引，未引用未核实古籍或疗效结论"
+        "checkedAt": "2026-12-30",
+        "note": "核对 WHO 2022 年出版页 Overview 对标准化目的的说明，未用作疗效依据。"
       },
       "authorization": {
         "status": "unknown",
@@ -295,5 +1241,5 @@
       }
     }
   ],
-  "knowledgeHash": "13d95e5ddc9f346b1cd90dd53e2880e2e2619b2e5d9fc6c3b7f9d2466e347fa2"
+  "knowledgeHash": "40cd68bb92f0f23deffb24d01f5dd3a2ffb57f2591185171a3b9797ec88533e4"
 }

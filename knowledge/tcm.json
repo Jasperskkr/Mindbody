@@ -22,14 +22,14 @@
     "evidenceType": "traditional_text",
     "review": {
       "status": "source_checked",
-      "checkedAt": "2026-11-19",
-      "scope": "已核对上古天真论开篇起居有常、不妄作劳的原文；仅原创转述公版古文，无现代译注复制，未作临床有效性审核",
-      "version": 1
+      "checkedAt": "2026-12-30",
+      "scope": "逐段核对：上古天真论篇第一，岐伯首段答语（起居与劳作）。仅依据该段介绍概念，观察提示为应用原创。",
+      "version": 2
     },
-    "version": 1,
+    "version": 2,
     "lifecycle": "active",
     "sourceId": "SRC-SUWEN-01",
-    "sourceVersion": 1,
+    "sourceVersion": 2,
     "sourceLocator": "上古天真论篇第一，岐伯首段答语（起居与劳作）",
     "contentOrigin": "original_summary",
     "professionalReview": {
@@ -51,37 +51,332 @@
       "sleepHours"
     ],
     "keywords": [
-      "中医",
+      "中医术语",
       "理论",
       "身心",
-      "睡眠",
-      "精力",
-      "压力",
-      "情绪",
       "阴阳",
-      "气"
+      "气的概念",
+      "证候",
+      "术语标准"
     ],
     "content": "中医有独立的理论与术语体系，可以作为了解传统身心观的教育视角。使用这些概念前，应先了解原有定义和语境。每日情绪、压力、精力或睡眠分值不能直接换算成中医证候，也不能据此判定体质。",
     "uncertainty": "此卡仅介绍中医术语的阅读边界，不提供个体辨证。WHO 的术语标准化出版物用于统一表达，不代表对某个疗法或个人判断的有效性背书。",
     "evidenceType": "terminology_standard",
     "review": {
       "status": "source_checked",
-      "checkedAt": "2026-11-19",
-      "scope": "已核对 WHO 术语出版物题名与用途；只作理论阅读导引，未引用未核实古籍或疗效结论",
-      "version": 1
+      "checkedAt": "2026-12-30",
+      "scope": "逐段核对：WHO 出版页 Overview，第二段，术语、概念与定义的统一用途。仅依据该段介绍概念，观察提示为应用原创。",
+      "version": 5
     },
-    "version": 1,
+    "version": 5,
     "lifecycle": "active",
     "sourceId": "SRC-WHO-TCM-TERMS",
-    "sourceVersion": 1,
-    "sourceLocator": "出版物介绍与术语标准化用途（2022）；本卡非古籍摘录",
+    "sourceVersion": 2,
+    "sourceLocator": "WHO 出版页 Overview，第二段，术语、概念与定义的统一用途",
     "contentOrigin": "original_summary",
     "professionalReview": {
       "status": "not_reviewed",
       "reviewer": null,
       "qualification": null,
       "reviewedAt": null,
-      "note": "沿用 V0.6 来源核对结果，未经过合格专业人员审核"
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "TCM-LIFE-01",
+    "domain": "tcm",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "从四个方面回顾日常生活",
+    "tags": [
+      "mood",
+      "energy"
+    ],
+    "keywords": [
+      "生活方式",
+      "四大基石",
+      "饮食",
+      "日常生活",
+      "生活习惯"
+    ],
+    "content": "这份中医养生素养文件将情志、饮食、起居和运动并列讨论。阅读时，可以用这四个方面回顾一天，看看自己的记录已经覆盖了哪些方面。",
+    "uncertainty": "这是健康教育中的分类方式。四个方面没有换算成健康总分的规则，缺少一项记录也不代表身体失衡。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-CN-LITERACY",
+    "sourceVersion": 2,
+    "sourceLocator": "一、基本理念和知识，第（三）条",
+    "evidenceType": "public_health_guidance",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "TCM-EMOTION-01",
+    "domain": "tcm",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "情志养生中的情绪调节",
+    "tags": [
+      "mood",
+      "stress"
+    ],
+    "keywords": [
+      "情志",
+      "情绪调节",
+      "情绪变化",
+      "情绪波动",
+      "心态"
+    ],
+    "content": "中医养生教育中的情志调养关注情绪的调节和内心的安宁。读到这一概念时，可以先描述自己经历的情绪变化，再区分哪些是自己的感受，哪些是书中的解释。",
+    "uncertainty": "这里介绍传统养生概念。不能把某种情绪直接对应到脏腑病变，也不能替代心理学评估。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-CN-LITERACY",
+    "sourceVersion": 2,
+    "sourceLocator": "三、常用养生保健内容，第（二十七）条",
+    "evidenceType": "public_health_guidance",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "TCM-MOVEMENT-01",
+    "domain": "tcm",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "八段锦和太极拳在养生资料中的分类",
+    "tags": [
+      "energy"
+    ],
+    "keywords": [
+      "八段锦",
+      "五禽戏",
+      "六字诀",
+      "运动养生",
+      "传统运动"
+    ],
+    "content": "中医养生资料把八段锦、五禽戏、太极拳和六字诀列为传统运动养生项目。阅读相关研究时，可以先确认论文具体考察的是哪个项目。",
+    "uncertainty": "列入健康教育目录只说明项目属于这个类别。不同项目的练习内容和研究结果不能互相代替。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-CN-LITERACY",
+    "sourceVersion": 2,
+    "sourceLocator": "三、常用养生保健内容，第（二十九）条",
+    "evidenceType": "public_health_guidance",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "TCM-SEASONS-01",
+    "domain": "tcm",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "古籍如何把四时和生活节奏放在一起",
+    "tags": [
+      "sleepHours"
+    ],
+    "keywords": [
+      "四气调神",
+      "四季",
+      "春夏秋冬",
+      "秋季",
+      "古籍",
+      "季节"
+    ],
+    "content": "《素问》按季节分别叙述起居与心志。对照春、夏、秋的段落，会发现同一篇里谈到了作息、活动和情绪等不同方面。",
+    "uncertainty": "所引为古籍在线转录本，未作版本校勘。古代时令论述不能确定现代个人应几点入睡，更不能据此调整治疗。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-SUWEN-01",
+    "sourceVersion": 2,
+    "sourceLocator": "《素问》四氣調神大論篇第二，春三月、夏三月、秋三月三段",
+    "evidenceType": "traditional_text",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "TCM-RHYTHM-01",
+    "domain": "tcm",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "顺时养生谈到哪些时间尺度",
+    "tags": [
+      "sleepHours",
+      "energy"
+    ],
+    "keywords": [
+      "顺时养生",
+      "昼夜",
+      "节气",
+      "换季",
+      "起居时间",
+      "作息规律"
+    ],
+    "content": "这份健康促进文件从昼夜变化和四时节气两个尺度讨论日常起居，并提到劳逸安排。回顾自己的作息时，可以把一天内的节奏和近期环境变化分开描述。",
+    "uncertainty": "这是一般健康促进材料，不能据此判断个人生物钟、体质或最佳作息。不同生活条件下的时间安排可能不同。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-NHC-ACTION",
+    "sourceVersion": 2,
+    "sourceLocator": "附件 3 第 2 页，个人和家庭，第 5 项“遵循顺时养生”",
+    "evidenceType": "public_health_guidance",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "TCM-READING-01",
+    "domain": "tcm",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "怎样辨别中医养生信息的用途",
+    "tags": [],
+    "keywords": [
+      "养生信息",
+      "健康素养",
+      "来源辨别",
+      "中医科普",
+      "证据类型"
+    ],
+    "content": "文件强调获取、甄别和应用中医药健康知识的能力。阅读一条养生信息时，可以先找出发布者，再区分它是在介绍传统概念、传播一般知识，还是报告一项研究。",
+    "uncertainty": "后两步是本应用提供的阅读提示。发布机构的名称和文章的传播量都不能单独证明具体做法有效。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-NHC-ACTION",
+    "sourceVersion": 2,
+    "sourceLocator": "附件 3 第 2 页，个人和家庭，第 1 项“主动了解中医药”",
+    "evidenceType": "public_health_guidance",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "TCM-QIGONG-01",
+    "domain": "tcm",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "气功里的动作、呼吸与注意",
+    "tags": [],
+    "keywords": [
+      "气功",
+      "动功",
+      "静功",
+      "调息",
+      "呼吸",
+      "注意力"
+    ],
+    "content": "NCCIH 对气功的介绍同时涉及动作、呼吸和注意的调节。有的形式侧重身体活动，有的形式动作很少。阅读研究时，需要分清具体练习包含哪些成分。",
+    "uncertainty": "这是练习形式的描述。注意和呼吸都出现，不代表不同传统的练习具有相同机制，也不能由此推出疗效。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-NCCIH-QIGONG",
+    "sourceVersion": 2,
+    "sourceLocator": "What is qigong and how does it work? / Is qigong the same as tai chi?",
+    "evidenceType": "public_health_guidance",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "TCM-TRIAL-01",
+    "domain": "tcm",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "太极和常规运动，睡眠试验如何比较",
+    "tags": [],
+    "keywords": [
+      "太极",
+      "太极拳",
+      "太极研究",
+      "睡眠研究",
+      "运动与睡眠",
+      "客观睡眠"
+    ],
+    "content": "香港一项随机试验比较了太极、常规运动和无干预对照。相对对照组，两种运动组在部分客观睡眠指标上都出现小幅改善。研究没有发现太极在这些指标上优于常规运动。",
+    "uncertainty": "受试者为 60 岁及以上、有慢性失眠的人群，来自单中心。未检出差异不证明等效。结果不能外推至所有人或证明特定作用机制。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-SIU-TAICHI",
+    "sourceVersion": 2,
+    "sourceLocator": "Abstract / Design, Interventions, Main Outcomes, Results, Conclusions；Discussion / Limitations",
+    "evidenceType": "modern_research",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "核对研究对象、对照、测量指标与结论。未重算数据，未做独立偏倚评估。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
     }
   }
 ]

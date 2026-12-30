@@ -16,19 +16,19 @@
       "心理",
       "记录"
     ],
-    "content": "自我关怀可以从留意自己的需要开始。可以给当下的感受起一个名字，再由自己决定是否继续记录或与信任的人交流。这里的每日分值是自我记录，不能用来推断心理疾病。",
+    "content": "自我关怀包括关注自己的需要，也可以是与信任的人保持联系。对方可以倾听，也可能提供实际帮助。回看记录时，可以想想自己此刻更需要哪一种支持。",
     "uncertainty": "参考公共心理健康教育材料作原创转述；不是心理治疗。单次感受无法说明持续状态或原因。",
     "evidenceType": "public_health_guidance",
     "review": {
       "status": "source_checked",
-      "checkedAt": "2026-11-19",
-      "scope": "已核对原网页自我关怀与社会支持段落；未作临床有效性审核",
-      "version": 1
+      "checkedAt": "2026-12-30",
+      "scope": "逐段核对：How can I take care of my mental health? / Stay connected。仅依据该段介绍概念，观察提示为应用原创。",
+      "version": 5
     },
-    "version": 1,
+    "version": 5,
     "lifecycle": "active",
     "sourceId": "SRC-NIMH-SELFCARE",
-    "sourceVersion": 1,
+    "sourceVersion": 2,
     "sourceLocator": "How can I take care of my mental health? / Stay connected",
     "contentOrigin": "original_summary",
     "professionalReview": {
@@ -36,7 +36,7 @@
       "reviewer": null,
       "qualification": null,
       "reviewedAt": null,
-      "note": "沿用 V0.6 来源核对结果，未经过合格专业人员审核"
+      "note": "当前版本尚未经过专业人员审核"
     }
   },
   {
@@ -57,14 +57,14 @@
     "evidenceType": "public_health_guidance",
     "review": {
       "status": "source_checked",
-      "checkedAt": "2026-11-19",
-      "scope": "已核对原网页 Make sleep a priority 段落并原创转述；未作临床有效性审核",
-      "version": 1
+      "checkedAt": "2026-12-30",
+      "scope": "逐段核对：How can I take care of my mental health? / Make sleep a priority。仅依据该段介绍概念，观察提示为应用原创。",
+      "version": 2
     },
-    "version": 1,
+    "version": 2,
     "lifecycle": "active",
     "sourceId": "SRC-NIMH-SELFCARE",
-    "sourceVersion": 1,
+    "sourceVersion": 2,
     "sourceLocator": "How can I take care of my mental health? / Make sleep a priority",
     "contentOrigin": "original_summary",
     "professionalReview": {
@@ -73,6 +73,309 @@
       "qualification": null,
       "reviewedAt": null,
       "note": "沿用 V0.6 来源核对结果，未经过合格专业人员审核"
+    }
+  },
+  {
+    "id": "PSY-STRESS-01",
+    "domain": "psychology",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "同一件事，每个人的压力反应可能不同",
+    "tags": [
+      "stress",
+      "mood"
+    ],
+    "keywords": [
+      "压力反应",
+      "烦躁",
+      "易怒",
+      "注意力",
+      "难以集中",
+      "紧张"
+    ],
+    "content": "压力有时表现为烦躁，有时让人难以集中注意力或放松。面对类似的事，不同人的感受和应对方式也会不同。回看时，可以把当时发生的事和自己的反应分开描述。",
+    "uncertainty": "这些表现也可能有其他原因。记录无法确定原因，也不适合用来比较谁更能承受压力。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-WHO-STRESS",
+    "sourceVersion": 2,
+    "sourceLocator": "What are the signs of stress? / Does everyone respond to stress the same way?",
+    "evidenceType": "public_health_guidance",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "PSY-NEWS-01",
+    "domain": "psychology",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "刷完消息后，留意自己的感受",
+    "tags": [
+      "stress"
+    ],
+    "keywords": [
+      "刷屏",
+      "新闻",
+      "消息推送",
+      "社交媒体",
+      "信息过载"
+    ],
+    "content": "长时间关注电视或社交媒体上的新闻，可能让部分人更紧张。可以留意自己在看消息之前和之后有什么变化，看看是否想调整接触新闻的时间。",
+    "uncertainty": "这是一般性的媒体使用提醒，没有适用于所有人的时长上限。一次前后变化不足以确定因果。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-WHO-STRESS",
+    "sourceVersion": 2,
+    "sourceLocator": "How can I manage stress? / Limit time following news",
+    "evidenceType": "public_health_guidance",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "PSY-WORRY-01",
+    "domain": "psychology",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "压力和焦虑有哪些相似与不同",
+    "tags": [
+      "stress",
+      "mood"
+    ],
+    "keywords": [
+      "焦虑",
+      "担心",
+      "担忧",
+      "忐忑",
+      "不安"
+    ],
+    "content": "压力常能联系到具体的外部事件。焦虑也可能在眼前没有明显威胁时持续出现。两者都可能影响身心。值得留意的是，困扰持续了多久，有没有妨碍日常生活。",
+    "uncertainty": "这种区分仅用于理解体验，不能用它自我诊断。若困扰持续或难以应对，可以寻求专业支持。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-NIMH-STRESS",
+    "sourceVersion": 2,
+    "sourceLocator": "Stress vs. Anxiety 比较表；Coping With Stress and Anxiety 后的求助提示",
+    "evidenceType": "public_health_guidance",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "PSY-JOURNAL-01",
+    "domain": "psychology",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "把压力事件和应对方式分开记",
+    "tags": [
+      "stress"
+    ],
+    "keywords": [
+      "压力日记",
+      "触发因素",
+      "触发点",
+      "应对方式",
+      "事件记录"
+    ],
+    "content": "记录可以帮助自己回想压力在什么情境下出现，以及尝试过哪些应对方式。例如分别写下发生了什么、自己做了什么、之后感受如何。",
+    "uncertainty": "三项记录是本应用的学习示例。回忆会有遗漏，也不能只凭一次记录认定某种方法有效。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-NIMH-STRESS",
+    "sourceVersion": 2,
+    "sourceLocator": "Coping With Stress and Anxiety 首段及 Keep a journal 条目",
+    "evidenceType": "public_health_guidance",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "PSY-SUPPORT-01",
+    "domain": "psychology",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "有多少联系，和感到被支持是两件事",
+    "tags": [
+      "mood"
+    ],
+    "keywords": [
+      "孤独",
+      "社会支持",
+      "归属感",
+      "社交",
+      "人际关系",
+      "陪伴"
+    ],
+    "content": "理解社会联结时，可以分别看联系的数量、关系的质量，以及这些联系能否满足自己的需要。有人愿意听你说话和有人能帮忙处理具体事务，是不同形式的支持。",
+    "uncertainty": "联系人数量不能直接衡量孤独感。这里没有提供社交达标线，也不从情绪分值推断人际关系。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-CDC-SOCIAL",
+    "sourceVersion": 2,
+    "sourceLocator": "Overview 与 How it works 中的社会联结定义和支持形式",
+    "evidenceType": "public_health_guidance",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "PSY-QUALITY-01",
+    "domain": "psychology",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "睡够了，为什么还想记下醒来的感觉",
+    "tags": [
+      "sleepHours",
+      "energy"
+    ],
+    "keywords": [
+      "睡眠质量",
+      "醒来",
+      "疲倦",
+      "睡不醒",
+      "夜醒",
+      "睡够",
+      "白天犯困"
+    ],
+    "content": "睡眠时长只描述睡了多久。夜间是否反复醒来、醒后有没有恢复感，也是理解睡眠体验的线索。两个时长相同的夜晚，第二天的精力感受可能不同。",
+    "uncertainty": "主观感受不能替代专业评估，也不能根据疲倦推断睡眠障碍或其他疾病。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-CDC-SLEEP",
+    "sourceVersion": 2,
+    "sourceLocator": "Sleep quality 及其下列举的睡眠质量表现",
+    "evidenceType": "public_health_guidance",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "PSY-DIARY-01",
+    "domain": "psychology",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "睡眠日记还可以记什么",
+    "tags": [
+      "sleepHours"
+    ],
+    "keywords": [
+      "睡眠日记",
+      "午睡",
+      "小睡",
+      "入睡时间",
+      "起床时间",
+      "咖啡因"
+    ],
+    "content": "睡眠日记可以把上床、夜间醒来、早晨起床和白天小睡分开记。还可回顾运动和含咖啡因饮品的时间，帮助描述当天的生活背景。",
+    "uncertainty": "本应用的睡眠时长字段只保存一个数值。日记里的时间先后无法单独证明哪件事影响了睡眠。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-CDC-SLEEP",
+    "sourceVersion": 2,
+    "sourceLocator": "Keeping a sleep diary 条目列表",
+    "evidenceType": "public_health_guidance",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "已核对所列原文位置的主题和适用范围。阅读提示为应用原创，未核定个体效果。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
+    }
+  },
+  {
+    "id": "PSY-META-01",
+    "domain": "psychology",
+    "version": 5,
+    "lifecycle": "active",
+    "title": "睡眠质量与心理健康，综述研究了什么",
+    "tags": [],
+    "keywords": [
+      "睡眠研究",
+      "睡眠与心理",
+      "睡眠和情绪",
+      "睡眠干预",
+      "荟萃分析",
+      "睡眠质量研究"
+    ],
+    "content": "Scott 等汇总了 65 项随机试验。入选的干预已显示睡眠质量相对对照显著改善，合并结果中，后续心理健康综合指标平均也有改善。",
+    "uncertainty": "研究筛选了确实改善睡眠质量的干预。不能推广到任意睡眠方法、单纯延长睡眠时长或某个人，也没有据此验证中医理论。",
+    "contentOrigin": "original_summary",
+    "sourceId": "SRC-SCOTT-SLEEP",
+    "sourceVersion": 2,
+    "sourceLocator": "馆藏 PDF 第 2 页 Summary、第 3 页 Methods / Eligibility criteria",
+    "evidenceType": "modern_research",
+    "review": {
+      "status": "source_checked",
+      "checkedAt": "2026-12-30",
+      "scope": "核对研究对象、对照、测量指标与结论。未重算数据，未做独立偏倚评估。",
+      "version": 5
+    },
+    "professionalReview": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "qualification": null,
+      "reviewedAt": null,
+      "note": "当前版本尚未经过专业人员审核"
     }
   }
 ]

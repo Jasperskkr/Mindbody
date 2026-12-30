@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 3,
   "topK": {
     "psychology": 2,
     "tcm": 2
@@ -15,10 +15,10 @@
         "args": [
           {
             "op": "constant",
-            "value": 2
+            "value": 5
           },
           {
-            "op": "keyword_matches"
+            "op": "longest_keyword_length"
           }
         ]
       }
