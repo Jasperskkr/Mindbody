@@ -1,0 +1,93 @@
+* { box-sizing: border-box }
+:root {
+  font: 16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;
+  color: #1b3832;
+  background: #f7f7f0;
+  --green: #16564b;
+  --muted: #526a62;
+  --line: #d7dfd5;
+}
+body,h1,h2,h3,h4,p,dl,dd { margin: 0 }
+header, main { width: min(1056px, 92%); margin: auto }
+header,.brand,.intro,.line,.search,nav,.end,.toggle,.presets { display: flex; align-items: center; gap: 12px }
+header,.intro,.line,.end { justify-content: space-between }
+header { padding: 22px 0; border-bottom: 1px solid var(--line) }
+.brand { font: bold 24px Georgia,serif; gap: 9px }
+.brand span { font-weight: normal }
+.local,.hint,footer,.source p,.info { color: var(--muted); font-size: 13px }
+.local::before { content:''; display: inline-block; width: 7px; height: 7px; border-radius: 100%; background: #317e62; margin-right: 7px }
+.intro { margin: 32px 0 24px }
+.paths { width: 26%; margin-right: 4% }
+small { color: var(--accent,var(--green)); font: 600 13px/1.55 ui-monospace,Consolas,monospace }
+h1,h2,h3 { font-family: Georgia,"Songti SC","SimSun",serif }
+h1 { font-size: clamp(29px, 4vw, 42px); line-height: 1.35; margin: 5px 0 }
+h2 { font-size: 25px; margin: 24px 0 4px }
+h3 { font-size: 22px; color: var(--accent); margin-bottom: 12px }
+h3 small { font: italic 15px Georgia,serif; margin-left: 6px }
+h4 { font-size: 17px; margin: 5px 0 }
+p { color: var(--muted); font-size: 15px }
+button,input { font: inherit; color: inherit; accent-color: var(--green) }
+button { cursor: pointer; border: 0; background: none; padding: 0; min-height: 44px; touch-action: manipulation }
+button:disabled { opacity: .6; cursor: default }
+:focus-visible { outline: 3px solid #ca7735; outline-offset: 2px }
+form,article { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 20px 26px }
+form { box-shadow: 0 6px 24px #30483408 }
+.line { font-weight: 600 }
+.toggle { font-size: 14px; cursor: pointer; font-weight: normal; gap: 7px; min-height: 36px }
+.toggle input { width: 18px; height: 18px; margin: 0 }
+.search { margin: 7px 0 4px }
+#topic { border: 1px solid #91aba2; padding: 0 14px; flex: 1; min-width: 0; background: #fafcf9; height: 50px; border-radius: 9px }
+.primary { background: var(--green); color: #fff; padding: 0 24px; border-radius: 9px; font-weight: 600; min-height: 50px }
+.primary:hover { background: #103f37 }
+.presets { flex-wrap: wrap; gap: 0 18px; margin: 2px 0 }
+.presets button { font-size: 14px; color: var(--muted) }
+.presets button[aria-pressed=true],.presets button:hover { color: var(--green); text-decoration: underline; text-underline-offset: 5px; font-weight: bold }
+[role=alert] { color: #9c3d1a; margin-top: 10px }
+.guide { margin-top: 35px }
+.lessons,.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 18px; gap: 20px }
+.lessons div { border-top: 2px solid #92b3a5; padding-top: 12px }
+.lessons strong,.source a { display: block; margin-top: 5px }
+nav { margin-top: 26px; border-bottom: 1px solid var(--line); gap: 0 }
+nav button { flex: 1; color: var(--muted); padding: 12px 0; border-bottom: 3px solid transparent }
+nav button[aria-pressed=true] { border-color: var(--green); color: var(--green); font-weight: bold; background: #e6eee6 }
+nav span { font: 14px Consolas,monospace; margin-right: 6px }
+.grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+article { --accent: #165d4a; border-top: 4px solid var(--accent); overflow-wrap: anywhere }
+.tcm { --accent: #93471d }
+.hit,.source { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px }
+.note,.limit { border-radius: 8px; padding: 12px 14px; background: #e8efe7; margin-top: 14px; font-size: 15px }
+.limit { color: #6b442a; background: #faf3e8 }
+.summary { color: #243f38; line-height: 1.85 }
+dl { display: grid; grid-template-columns: 2.5em 1fr; gap: 8px; font-size: 14px; margin-top: 16px }
+dt { color: var(--accent); font-weight: bold }
+.source a { color: var(--accent); font: bold 16px/1.45 Georgia,serif; text-underline-offset: 3px; margin-bottom: 8px }
+.source p { margin-top: 4px }
+.end { margin-top: 16px; flex-wrap: wrap }
+footer { margin: 40px 0 24px; border-top: 1px solid var(--line); padding-top: 15px }
+@media (max-width: 700px) {
+  header { padding: 16px 0; gap: 4px }
+  .brand { font-size: 18px; gap: 5px }
+  .brand img { width: 27px; height: 27px }
+  .local { font-size: 12px }
+  .paths { display: none }
+  .intro { margin: 20px 0 16px }
+  h2 { font-size: 22px; margin-top: 18px }
+  form,article { padding: 12px 15px 16px }
+  .search { gap: 7px }
+  #topic { padding: 0 9px }
+  .primary { padding: 0 13px; font-size: 15px }
+  .primary span { display: none }
+  .presets { gap: 0 14px }
+  .guide,nav { margin-top: 20px }
+  .lessons,.grid { grid-template-columns: minmax(0,1fr); gap: 14px }
+  .lessons div { padding-top: 8px }
+  nav button { font-size: 14px }
+  nav span { margin-right: 1px; font-size: 12px }
+  .end button { width: 100% }
+  footer { margin-top: 26px }
+}
+@media (max-width: 359px) {
+  .brand { font-size: 16px }
+  .local::before,nav span { display: none }
+  .toggle { font-size: 13px }
+}

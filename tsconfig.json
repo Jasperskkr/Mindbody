@@ -11,5 +11,5 @@
     "lib": ["ES2022", "DOM"],
     "types": ["@dcloudio/types", "vite/client"]
   },
-  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue", "vite.config.ts"]
+  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue", "vite.config.ts", "lab/web/**/*.ts", "lab/web/**/*.vue"]
 }
